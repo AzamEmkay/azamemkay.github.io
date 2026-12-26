@@ -14,6 +14,15 @@
   <link rel="icon" href="assets/yamdev.png" />
   <link rel="stylesheet" href="style.css" />
   <script>
+    // Arriving through the pixel wipe: stay covered until fx.js takes over.
+    try {
+      if (sessionStorage.getItem("iz_wipe")) {
+        document.documentElement.classList.add("wiping");
+        setTimeout(function () { document.documentElement.classList.remove("wiping"); }, 1500);
+      }
+    } catch (e) {}
+  </script>
+  <script>
     // Hide the title until it can be typed out (first visit in this tab only).
     try {
       if (!sessionStorage.getItem("iz_typed") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -66,7 +75,10 @@
       </div>
     </div>
 
-    <div class="speech" id="hero-bubble">hi! i'm azam</div>
+    <div class="buddy">
+      <div class="speech" id="hero-bubble">hi! i'm azam</div>
+      <img class="avatar" src="assets/avatar.png" alt="pixel avatar of Azam" onerror="this.onerror=null;this.src='assets/avatar.svg'" />
+    </div>
     <div class="hero-ground"></div>
   </header>
 

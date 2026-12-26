@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>indieZAM</title>
+  <meta name="description" content="The story behind a project — Azam Emkay (indieZAM)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Azam Emkay — indieZAM" />
+  <meta property="og:description" content="Graphic design, motion graphics, car liveries and indie games by Azam Emkay." />
+  <meta property="og:url" content="https://azamemkay.github.io/project.html" />
+  <meta property="og:image" content="https://azamemkay.github.io/assets/yamdevbann.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/yamdev.png" />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    // Arriving through the pixel wipe: stay covered until fx.js takes over.
+    try {
+      if (sessionStorage.getItem("iz_wipe")) {
+        document.documentElement.classList.add("wiping");
+        setTimeout(function () { document.documentElement.classList.remove("wiping"); }, 1500);
+      }
+    } catch (e) {}
+  </script>
+</head>
+
+<body data-page="project">
+
+  <!-- ===== NAV (built by site.js from categories) ===== -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="index.html">
+        <img src="assets/logo.png" alt="indieZAM logo" />
+        <span data-brand-name>indieZAM</span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle menu">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">home</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== PAGE HEADER ===== -->
+  <header class="page-head story-head">
+    <div class="wrap">
+      <div class="story-col">
+        <a class="btn btn--ghost back" id="story-back" href="index.html"><span class="arrow">&#8592;</span> back home</a><br>
+        <span class="eyebrow" id="story-eyebrow">project</span>
+        <h1 class="section-title" id="story-title">loading…</h1>
+        <p class="section-sub" id="story-lead"></p>
+        <div id="story-extra"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== STORY (rendered) ===== -->
+  <main class="section" style="padding-top:20px">
+    <div class="wrap">
+      <article class="story" id="story-body"></article>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="fsocial" id="footer-social"></div>
+    <div>&copy; <span id="year">2026</span> indieZAM — Azam Emkay. Made with pixels &amp; apples.</div>
+  </footer>
+
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script src="js/site.js"></script>
+  <script src="js/fx.js"></script>
+</body>
+</html>

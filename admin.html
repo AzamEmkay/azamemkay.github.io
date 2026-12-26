@@ -60,13 +60,13 @@
     .inline input{width:auto;margin:0;}
 
     .thumb-prev{width:100%;aspect-ratio:4/3;border:2px solid var(--ink);border-radius:10px;overflow:hidden;
-      background:var(--paper-2);display:flex;align-items:center;justify-content:center;margin-top:6px;}
+      background:var(--card-2);display:flex;align-items:center;justify-content:center;margin-top:6px;}
     .thumb-prev img,.thumb-prev video{width:100%;height:100%;object-fit:contain;}
     .thumb-prev .ph{font-family:var(--font-display);color:var(--muted);font-size:13px;}
     .mediafile{margin-top:8px;}
 
     .gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:8px;}
-    .gal-item{position:relative;border:2px solid var(--ink);border-radius:9px;overflow:hidden;background:var(--paper-2);aspect-ratio:1/1;}
+    .gal-item{position:relative;border:2px solid var(--ink);border-radius:9px;overflow:hidden;background:var(--card-2);aspect-ratio:1/1;}
     .gal-item img{width:100%;height:100%;object-fit:contain;display:block;}
     .gal-item .gal-tools{position:absolute;inset:auto 0 0 0;display:flex;justify-content:center;gap:3px;padding:3px;background:rgba(24,38,17,.72);}
     .gal-item .gal-tools button{border:none;background:var(--card);border-radius:5px;width:22px;height:22px;cursor:pointer;font-size:12px;line-height:1;}
@@ -74,6 +74,12 @@
 
     .link-row{display:grid;grid-template-columns:1fr 1.4fr auto auto;gap:8px;margin-bottom:8px;align-items:center;}
     .link-row input{margin-top:0;}
+    .story-item{border:2px solid var(--ink);border-radius:10px;padding:10px;margin-bottom:10px;background:var(--card-2);}
+    .story-head{display:flex;align-items:center;gap:6px;font-family:var(--font-display);font-weight:600;font-size:13.5px;}
+    .story-head span{flex:1;}
+    .story-item input[type=text],.story-item textarea{margin-top:8px;}
+    .story-item img{display:block;max-width:100%;max-height:140px;margin-top:8px;border:2px solid var(--ink);border-radius:6px;}
+    .story-item img[hidden]{display:none;}
     .stat-row-e,.social-row-e{display:grid;grid-template-columns:1fr 1.4fr auto;gap:8px;margin-bottom:8px;}
     .stat-row-e input,.social-row-e input{margin-top:0;}
 
@@ -388,8 +394,6 @@
       "<label class='fld'>tags<span class='hint'>comma-separated, e.g. Poster, Logo, 2026</span>" +
         "<input type='text' id='f-tags' value='" + esc((p.tags || []).join(", ")) + "'></label>" +
 
-      "<label class='fld'><span class='inline'><input type='checkbox' id='f-fit'" + (p.fit === "contain" ? " checked" : "") + "> white backdrop around the image (for logos)</span></label>" +
-
       "<label class='fld'>image<span class='hint'>upload a file (embedded automatically) or paste a path/URL below</span></label>" +
       "<input type='file' id='f-imgfile' accept='image/*' class='mediafile'>" +
       "<div class='inline' style='margin:8px 0'><input type='checkbox' id='f-resize' checked> auto-resize large images (recommended)</div>" +
@@ -410,7 +414,18 @@
 
       "<div style='font-family:var(--font-display);font-weight:600;font-size:13.5px;margin:16px 0 6px'>links / buttons</div>" +
       "<div id='links-box'></div>" +
-      "<button class='btn btn--ghost' id='f-addlink' style='margin-top:4px'>+ add link</button>";
+      "<button class='btn btn--ghost' id='f-addlink' style='margin-top:4px'>+ add link</button>" +
+
+      "<div style='font-family:var(--font-display);font-weight:600;font-size:13.5px;margin:18px 0 6px'>project story <span style='font-weight:400;color:var(--muted);font-size:12px'>&mdash; optional. Add a block and the site shows a \u201Cread the story\u201D button.</span></div>" +
+      "<div id='story-box'></div>" +
+      "<div class='actions'>" +
+        "<button class='btn btn--ghost' data-story='heading'>+ heading</button>" +
+        "<button class='btn btn--ghost' data-story='text'>+ text</button>" +
+        "<button class='btn btn--ghost' data-story='image'>+ image</button>" +
+        "<button class='btn btn--ghost' data-story='pair'>+ image pair</button>" +
+        "<button class='btn btn--ghost' data-story='video'>+ video</button>" +
+        "<button class='btn btn--dark' id='f-storyview'>preview story <span class='arrow'>&#8599;</span></button>" +
+      "</div>";
 
     // bind simple fields
     const bind = (elId, key, transform) => {
@@ -427,7 +442,6 @@
     document.getElementById("f-cat").addEventListener("change", (e) => { p.category = e.target.value; save(); renderProjectList(); });
     document.getElementById("f-featured").addEventListener("change", (e) => { p.featured = e.target.checked; save(); });
 
-    document.getElementById("f-fit").addEventListener("change", (e) => { p.fit = e.target.checked ? "contain" : ""; save(); });
     document.getElementById("f-imgfile").addEventListener("change", (e) => handleImage(e, p));
     document.getElementById("f-imgclear").addEventListener("click", () => { p.image = ""; document.getElementById("f-image").value = ""; save(); updateImgPrev(); });
 
@@ -442,7 +456,93 @@
     renderLinks(p);
     document.getElementById("f-addlink").addEventListener("click", () => { p.links = p.links || []; p.links.push({ label: "", url: "", secondary: false }); save(); renderLinks(p); });
 
+    renderStory(p);
+    host.querySelectorAll("[data-story]").forEach((b) => b.addEventListener("click", () => {
+      p.story = p.story || [];
+      p.story.push({ type: b.dataset.story });
+      save(); renderStory(p);
+    }));
+    document.getElementById("f-storyview").addEventListener("click", () => {
+      save();
+      window.open("project.html?id=" + encodeURIComponent(p.id) + "&preview=1", "_blank");
+    });
+
     updateImgPrev();
+  }
+
+  /* ---------- project story blocks ---------- */
+  const STORY_NAMES = { heading: "heading", text: "text", image: "image", pair: "image pair", video: "video" };
+
+  function renderStory(p) {
+    const box = document.getElementById("story-box");
+    if (!box) return;
+    box.innerHTML = "";
+    const list = p.story || [];
+    list.forEach((blk, i) => {
+      const item = document.createElement("div");
+      item.className = "story-item";
+      item.innerHTML =
+        "<div class='story-head'><span>" + (i + 1) + ". " + esc(STORY_NAMES[blk.type] || blk.type) + "</span>" +
+          "<button class='iconbtn' data-mv='-1' title='Move up'>\u2191</button>" +
+          "<button class='iconbtn' data-mv='1' title='Move down'>\u2193</button>" +
+          "<button class='iconbtn danger' data-rm='1' title='Remove'>\u2715</button></div>";
+
+      const field = (node, key, placeholder) => {
+        node.placeholder = placeholder;
+        node.value = blk[key] || "";
+        node.addEventListener("input", () => { blk[key] = node.value; save(); });
+        item.appendChild(node);
+        return node;
+      };
+      const textInput = (key, placeholder) => {
+        const n = document.createElement("input"); n.type = "text";
+        return field(n, key, placeholder);
+      };
+      const imagePicker = (key, label) => {
+        const file = document.createElement("input");
+        file.type = "file"; file.accept = "image/*"; file.className = "mediafile";
+        const path = textInput(key, label + ": path or URL");
+        const prev = document.createElement("img");
+        prev.alt = "";
+        const show = () => { prev.hidden = !blk[key]; if (blk[key]) prev.src = blk[key]; };
+        if (String(blk[key] || "").startsWith("data:")) path.value = "[embedded image]";
+        path.addEventListener("input", show);
+        file.addEventListener("change", async () => {
+          const f = file.files[0];
+          if (!f) return;
+          const url = await storeImage(await processImageFile(f, true), p.id + "-story");
+          blk[key] = url;
+          save();
+          if (selectedId === p.id) renderStory(p);
+          toast(url.startsWith("data:") ? "Image embedded. Run tools/serve.py to save files instead." : "Saved " + url);
+        });
+        item.insertBefore(file, path);
+        item.appendChild(prev);
+        show();
+      };
+
+      if (blk.type === "heading") textInput("text", "section heading");
+      else if (blk.type === "text") field(document.createElement("textarea"), "text", "what happened, what you tried, why\u2026 (blank line = new paragraph)");
+      else if (blk.type === "image") { imagePicker("src", "image"); textInput("caption", "caption (optional)"); }
+      else if (blk.type === "pair") {
+        imagePicker("src", "left image (e.g. sketch)");
+        imagePicker("src2", "right image (e.g. final)");
+        textInput("caption", "caption (optional)");
+      } else if (blk.type === "video") { textInput("url", "YouTube, Vimeo or .mp4 link"); textInput("caption", "caption (optional)"); }
+
+      item.querySelector("[data-rm]").addEventListener("click", () => {
+        const filled = blk.text || blk.src || blk.src2 || blk.url || blk.caption;
+        if (filled && !confirm("Remove this block?")) return;
+        list.splice(i, 1); save(); renderStory(p);
+      });
+      item.querySelectorAll("[data-mv]").forEach((b) => b.addEventListener("click", () => {
+        const j = i + (+b.dataset.mv);
+        if (j < 0 || j >= list.length) return;
+        list[i] = list[j]; list[j] = blk;
+        save(); renderStory(p);
+      }));
+      box.appendChild(item);
+    });
   }
 
   function updateImgPrev() {
@@ -615,6 +715,7 @@
         "<label class='fld'>hero first name<span class='hint'>shown as “hey, i'm ___.”</span><input type='text' id='s-first' value='" + esc(s.firstName) + "'></label>" +
         "<label class='fld'>hello bubble messages<span class='hint'>one per line, shown at random</span><textarea id='s-bubble'>" + esc((s.heroBubbles || [s.heroBubble]).filter(Boolean).join("\n")) + "</textarea></label>" +
       "</div>" +
+      "<label class='fld'>apple hit words<span class='hint'>one per line, picked at random on each click</span><textarea id='s-hits'>" + esc((s.hitWords || ["bonk!"]).join("\n")) + "</textarea></label>" +
       "<label class='fld'>tagline<input type='text' id='s-tag' value='" + esc(s.tagline) + "'></label>" +
       "<label class='fld'>email<input type='email' id='s-email' value='" + esc(s.email) + "'></label>" +
       "<label class='fld'>about<span class='hint'>one paragraph per line</span>" +
@@ -626,7 +727,7 @@
 
     const bindS = (id, key, t) => { const n = document.getElementById(id); n.addEventListener("input", () => { s[key] = t ? t(n.value) : n.value; save(); }); };
     bindS("s-name", "name"); bindS("s-handle", "handle"); bindS("s-first", "firstName");
-    bindS("s-bubble", "heroBubbles", (v) => v.split("\n").map((x) => x.trim()).filter(Boolean)); bindS("s-tag", "tagline"); bindS("s-email", "email");
+    bindS("s-bubble", "heroBubbles", (v) => v.split("\n").map((x) => x.trim()).filter(Boolean)); bindS("s-tag", "tagline"); bindS("s-hits", "hitWords", (v) => v.split("\n").map((x) => x.trim()).filter(Boolean)); bindS("s-email", "email");
     bindS("s-about", "about", (v) => v.split("\n").map((x) => x.trim()).filter(Boolean));
 
     renderStats(); renderSocials();

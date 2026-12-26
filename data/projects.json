@@ -11,7 +11,6 @@
       "welcome in!",
       "nice to see you!",
       "psst... poke the apple",
-      "made with pixels",
       "stay a while!",
       "howdy!"
     ],
@@ -40,6 +39,20 @@
         "label": "YouTube",
         "url": "https://www.youtube.com/@azamemkay"
       }
+    ],
+    "hitWords": [
+      "Bonk!",
+      "Bop!",
+      "Boink!",
+      "Whack!",
+      "Smack!",
+      "Thwack!",
+      "Pow!",
+      "Wham!",
+      "Kapow!",
+      "Clang!",
+      "Clonk!",
+      "Boing!"
     ]
   },
   "categories": [

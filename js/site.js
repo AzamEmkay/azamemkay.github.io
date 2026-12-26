@@ -120,7 +120,7 @@
 
   function thumbNode(p) {
     const t = thumbFor(p);
-    const box = el("div", "work-thumb" + (p.fit === "contain" ? " work-thumb--fit" : ""));
+    const box = el("div", "work-thumb");
     if (t.kind === "img" && hasText(t.src)) {
       const img = el("img");
       img.src = t.src;
@@ -226,8 +226,10 @@
       desc.textContent = p.description;
       body.appendChild(desc);
     }
-    if ((p.links || []).length) {
+    const hasStory = storyBlocks(p).length > 0;
+    if ((p.links || []).length || hasStory) {
       const btns = el("div", "btns");
+      if (hasStory) btns.appendChild(storyButton(p));
       btns.appendChild(linkButtons(p.links, "btn"));
       body.appendChild(btns);
     }
@@ -235,6 +237,132 @@
     card.appendChild(media);
     card.appendChild(body);
     return card;
+  }
+
+  /* ---------- project stories ---------- */
+  const isVideoSrc = (s) => !!(youTubeId(s) || vimeoId(s) || isVideoFile(s));
+
+  /** The story blocks that actually have something in them. */
+  function storyBlocks(p) {
+    return (p.story || []).filter((b) => {
+      if (!b) return false;
+      if (b.type === "heading" || b.type === "text") return hasText(b.text);
+      if (b.type === "image") return hasText(b.src);
+      if (b.type === "pair") return hasText(b.src) || hasText(b.src2);
+      if (b.type === "video") return hasText(b.url);
+      return false;
+    });
+  }
+
+  function storyHref(p) {
+    const preview = /[?&]preview=1\b/.test(location.search) ? "&preview=1" : "";
+    return "project.html?id=" + encodeURIComponent(p.id) + preview;
+  }
+
+  function storyButton(p) {
+    const a = el("a", "btn story-btn");
+    a.href = storyHref(p);
+    a.innerHTML = 'read the story <span class="arrow">\u2192</span>';
+    return a;
+  }
+
+  function storyImage(src, alt) {
+    const box = el("div", "story-frame");
+    const img = el("img");
+    img.src = src;
+    img.alt = alt || "";
+    img.loading = "lazy";
+    box.appendChild(img);
+    return box;
+  }
+
+  function storyNode(b, p) {
+    if (b.type === "heading") {
+      const h = el("h2");
+      h.textContent = b.text;
+      return h;
+    }
+    if (b.type === "text") {
+      const d = el("div", "story-text");
+      b.text.split(/\n\s*\n/).filter(hasText).forEach((para) => {
+        const n = el("p");
+        n.textContent = para.trim();
+        d.appendChild(n);
+      });
+      return d;
+    }
+    const fig = el("figure", "story-" + b.type);
+    const alt = b.caption || p.title;
+    if (b.type === "pair") {
+      const row = el("div", "story-pair-row");
+      [b.src, b.src2].filter(hasText).forEach((src) => row.appendChild(storyImage(src, alt)));
+      fig.appendChild(row);
+    } else if (b.type === "image") {
+      fig.appendChild(storyImage(b.src, alt));
+    } else if (isVideoSrc(b.url)) {
+      const v = el("div", "story-embed");
+      v.appendChild(slideNodeFor(b.url, p.title, ""));
+      fig.appendChild(v);
+    } else {
+      const a = el("a");
+      a.href = b.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = "watch the video \u2197";
+      fig.appendChild(a);
+    }
+    if (hasText(b.caption)) {
+      const c = el("figcaption");
+      c.textContent = b.caption;
+      fig.appendChild(c);
+    }
+    return fig;
+  }
+
+  function renderProjectPage(data) {
+    const id = getParam("id");
+    const p = (data.projects || []).find((x) => x.id === id);
+    const title = $("#story-title");
+    const host = $("#story-body");
+    renderSocials(data);
+    if (!p) {
+      title.textContent = "project not found";
+      $("#story-lead").textContent = "That link doesn't match a project. It may have been renamed or removed.";
+      $("#story-eyebrow").textContent = "oops";
+      return;
+    }
+    const cat = (data.categories || []).find((c) => c.id === p.category);
+    document.title = (p.title || "project") + " \u2014 " + (data.site.handle || data.site.name);
+    title.textContent = (p.title || "untitled").toLowerCase();
+    $("#story-eyebrow").textContent =
+      [cat && cat.label, p.status, p.year].filter(hasText).join(" \u00B7 ").toLowerCase();
+    $("#story-lead").textContent = p.description || "";
+    if (cat) {
+      const back = $("#story-back");
+      back.href = catHref(cat);
+      back.innerHTML = '<span class="arrow">\u2190</span> back to ' + esc(cat.label.toLowerCase());
+    }
+    const extra = $("#story-extra");
+    if ((p.tags || []).length) extra.appendChild(chips(p.tags));
+    if ((p.links || []).length) {
+      const btns = el("div", "btns");
+      btns.appendChild(linkButtons(p.links, "btn"));
+      extra.appendChild(btns);
+    }
+
+    const cover = hasText(p.media) ? p.media : p.image;
+    if (hasText(cover)) {
+      const fig = el("figure", "story-cover");
+      if (isVideoSrc(cover)) {
+        const v = el("div", "story-embed");
+        v.appendChild(slideNodeFor(cover, p.title, p.image));
+        fig.appendChild(v);
+      } else {
+        fig.appendChild(storyImage(cover, p.title));
+      }
+      host.appendChild(fig);
+    }
+    storyBlocks(p).forEach((b) => host.appendChild(storyNode(b, p)));
   }
 
   /* ---------- design work card ---------- */
@@ -378,6 +506,11 @@
     }
     if ((p.tags || []).length) info.appendChild(chips(p.tags));
     if (slides.length > 1) info.appendChild(thumbs);
+    if (storyBlocks(p).length) {
+      const more = el("div", "lb-links");
+      more.appendChild(storyButton(p));
+      info.appendChild(more);
+    }
     if ((p.links || []).length) {
       const lk = el("div", "lb-links");
       lk.appendChild(linkButtons(p.links, "btn"));
@@ -657,12 +790,13 @@
   function buildNav(data) {
     const links = $(".nav-links");
     const page = document.body.getAttribute("data-page");
-    const curCat = getParam("cat");
+    const open = page === "project" && (data.projects || []).find((p) => p.id === getParam("id"));
+    const curCat = open ? open.category : getParam("cat");
     if (links) {
       const parts = [];
       parts.push('<li><a href="index.html"' + (page === "home" ? ' class="active"' : "") + ">home</a></li>");
       (data.categories || []).forEach((c) => {
-        const active = page === "category" && curCat === c.id ? ' class="active"' : "";
+        const active = (page === "category" || page === "project") && curCat === c.id ? ' class="active"' : "";
         parts.push('<li><a href="' + catHref(c) + '"' + active + ">" + esc((c.label || "").toLowerCase()) + "</a></li>");
       });
       const aboutHref = page === "home" ? "#about" : "index.html#about";
@@ -717,6 +851,7 @@
     const page = document.body.getAttribute("data-page");
     if (page === "home") renderHome(data);
     else if (page === "category") renderCategoryPage(data);
+    else if (page === "project") renderProjectPage(data);
     else if (page === "games") renderGamesPage(data);
     else if (page === "design") renderDesignPage(data);
     document.dispatchEvent(new CustomEvent("site:ready", { detail: data }));

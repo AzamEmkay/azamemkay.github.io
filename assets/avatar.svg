@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 24" width="16" height="24" shape-rendering="crispEdges">
+  <!-- Placeholder. Add assets/avatar.png (16x24 pixel art) and it replaces this. -->
+  <path fill="#182611" d="M5 1h6v1h1v1h1v6h-1v1h-1v1H5v-1H4V9H3V3h1V2h1zM4 12h8v1h1v1h1v6h-2v-4h-1v7H9v-5H7v5H5v-7H4v4H2v-6h1v-1h1z"/>
+  <path fill="#bbe475" d="M6 3h4v1h1v2h-1v1H9v1H7V7h1V6h1V5h1V4H7v1H6V4H5V3h1zM7 9h2v1H7z"/>
+</svg>

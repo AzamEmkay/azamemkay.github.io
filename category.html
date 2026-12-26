@@ -13,6 +13,15 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="assets/yamdev.png" />
   <link rel="stylesheet" href="style.css" />
+  <script>
+    // Arriving through the pixel wipe: stay covered until fx.js takes over.
+    try {
+      if (sessionStorage.getItem("iz_wipe")) {
+        document.documentElement.classList.add("wiping");
+        setTimeout(function () { document.documentElement.classList.remove("wiping"); }, 1500);
+      }
+    } catch (e) {}
+  </script>
 </head>
 
 <body data-page="category">
