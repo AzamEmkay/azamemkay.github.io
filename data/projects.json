@@ -170,6 +170,100 @@
       "gallery": []
     },
     {
+      "id": "northstar",
+      "fit": "contain",
+      "category": "design",
+      "title": "NorthStar Racing — Logo",
+      "status": "",
+      "year": "2025",
+      "description": "Logo and identity variations for NorthStar Racing, across light, dark and colour treatments.",
+      "image": "assets/work/northstar-448ebfec.jpg",
+      "media": "",
+      "tags": [
+        "Logo",
+        "Motorsport",
+        "Identity"
+      ],
+      "links": [
+        {
+          "label": "Northstar Racing Instagram",
+          "url": "https://www.instagram.com/northstar_racing_team/",
+          "secondary": false
+        }
+      ],
+      "featured": true,
+      "gallery": [
+        "assets/work/northstar-11d7ae4e.jpg",
+        "assets/work/northstar-54ec8998.jpg",
+        "assets/work/northstar-0f553f4d.png"
+      ],
+      "story": [
+        {
+          "type": "heading",
+          "text": "Finding the north"
+        },
+        {
+          "type": "text",
+          "text": "NorthStar Racing needed a mark that could say \"north\" and still feel fast. I started with the simplest thing that points somewhere: a single arrowhead, split down the middle into two teals so it reads like a folded surface."
+        },
+        {
+          "type": "image",
+          "src": "assets/work/northstar-sketch-arrow.svg",
+          "caption": "The starting shape"
+        },
+        {
+          "type": "heading",
+          "text": "Two arrows make an N"
+        },
+        {
+          "type": "text",
+          "text": "Flipping a second arrowhead and setting it beside the first gave me the letter N without drawing a letter. Sharing an edge made it feel crowded, so I pulled the two halves apart and let the gap draw the diagonal."
+        },
+        {
+          "type": "pair",
+          "src": "assets/work/northstar-sketch-compass.svg",
+          "src2": "assets/work/northstar-sketch-pair.svg",
+          "caption": "Joined, then separated"
+        },
+        {
+          "type": "heading",
+          "text": "Cleaning it up"
+        },
+        {
+          "type": "text",
+          "text": "The sharp tips looked fragile, especially at small sizes. I tried trimming them flat, then moved to strokes of an even width, which hold up much better on a car or a stream overlay."
+        },
+        {
+          "type": "pair",
+          "src": "assets/work/northstar-sketch-trimmed.svg",
+          "src2": "assets/work/northstar-sketch-star.svg",
+          "caption": "Trimmed tips, then even strokes"
+        },
+        {
+          "type": "heading",
+          "text": "The final mark"
+        },
+        {
+          "type": "text",
+          "text": "The finished logo keeps the two-tone fold from the very first arrow and pairs it with a wide, squared wordmark. It comes stacked, horizontal and on its own, in light, dark and colour."
+        },
+        {
+          "type": "image",
+          "src": "assets/work/northstar-54ec8998.jpg",
+          "caption": "Stacked lockup"
+        },
+        {
+          "type": "image",
+          "src": "assets/work/northstar-448ebfec.jpg",
+          "caption": "Horizontal lockup"
+        },
+        {
+          "type": "text",
+          "text": "Northstar Racing has since grown into one of Turkey's top sim-racing teams and a global hub for emerging talent, all while carrying this simple, yet iconic brand mark."
+        }
+      ]
+    },
+    {
       "id": "bathurst-poster",
       "category": "design",
       "title": "12 Hours of Bathurst — Event Poster",
@@ -344,6 +438,78 @@
       ]
     },
     {
+      "id": "prep",
+      "category": "design",
+      "title": "PREP — Brand & Packaging",
+      "status": "",
+      "year": "2025",
+      "description": "Brand identity and packaging for PREP, a meal-prep / fitness food brand concept — logo, colour system and packaging mockups.",
+      "image": "assets/work/prep.jpg",
+      "media": "",
+      "tags": [
+        "Branding",
+        "Packaging",
+        "Logo"
+      ],
+      "links": [],
+      "gallery": [
+        "assets/work/prep-3fa49d5d.jpg"
+      ],
+      "story": [
+        {
+          "type": "heading",
+          "text": "The brief"
+        },
+        {
+          "type": "text",
+          "text": "This was a project where I was asked to make my own brand. I made PREP, a meal prep brand for fitness."
+        },
+        {
+          "type": "heading",
+          "text": "The logo"
+        },
+        {
+          "type": "text",
+          "text": "The letters sit tight together, like a meal box that's been packed, and half a dumbbell rests on top."
+        },
+        {
+          "type": "image",
+          "src": "assets/work/prep-wordmark.svg",
+          "caption": "The wordmark"
+        },
+        {
+          "type": "text",
+          "text": "For small spaces the same letters stack into a box, with the weights on either side."
+        },
+        {
+          "type": "image",
+          "src": "assets/work/prep-icon.svg",
+          "caption": "The boxed version"
+        },
+        {
+          "type": "heading",
+          "text": "Colour and type"
+        },
+        {
+          "type": "text",
+          "text": "Greens keep it fresh and food related, with a brighter set for dark backgrounds. The type is Moki Base."
+        },
+        {
+          "type": "image",
+          "src": "assets/work/prep-3fa49d5d.jpg",
+          "caption": "Light and dark palettes"
+        },
+        {
+          "type": "heading",
+          "text": "Into 3D"
+        },
+        {
+          "type": "text",
+          "text": "I finished by modelling the bags and meal box in 3D to show the brand on the things a customer would carry home. The render at the top of this page is the result."
+        }
+      ]
+    },
+    {
       "id": "elixr",
       "category": "design",
       "title": "Elixr — Energy Drink Branding",
@@ -422,172 +588,6 @@
         {
           "type": "text",
           "text": "This project ended up reaching the finalist spot in the SP Jain Dubai inter-school business challenge cup 2024."
-        }
-      ]
-    },
-    {
-      "id": "prep",
-      "category": "design",
-      "title": "PREP — Brand & Packaging",
-      "status": "",
-      "year": "2025",
-      "description": "Brand identity and packaging for PREP, a meal-prep / fitness food brand concept — logo, colour system and packaging mockups.",
-      "image": "assets/work/prep.jpg",
-      "media": "",
-      "tags": [
-        "Branding",
-        "Packaging",
-        "Logo"
-      ],
-      "links": [],
-      "gallery": [
-        "assets/work/prep-3fa49d5d.jpg"
-      ],
-      "story": [
-        {
-          "type": "heading",
-          "text": "The brief"
-        },
-        {
-          "type": "text",
-          "text": "This was a project where I was asked to make my own brand. I made PREP, a meal prep brand for fitness."
-        },
-        {
-          "type": "heading",
-          "text": "The logo"
-        },
-        {
-          "type": "text",
-          "text": "The letters sit tight together, like a meal box that's been packed, and half a dumbbell rests on top."
-        },
-        {
-          "type": "image",
-          "src": "assets/work/prep-wordmark.svg",
-          "caption": "The wordmark"
-        },
-        {
-          "type": "text",
-          "text": "For small spaces the same letters stack into a box, with the weights on either side."
-        },
-        {
-          "type": "image",
-          "src": "assets/work/prep-icon.svg",
-          "caption": "The boxed version"
-        },
-        {
-          "type": "heading",
-          "text": "Colour and type"
-        },
-        {
-          "type": "text",
-          "text": "Greens keep it fresh and food related, with a brighter set for dark backgrounds. The type is Moki Base."
-        },
-        {
-          "type": "image",
-          "src": "assets/work/prep-3fa49d5d.jpg",
-          "caption": "Light and dark palettes"
-        },
-        {
-          "type": "heading",
-          "text": "Into 3D"
-        },
-        {
-          "type": "text",
-          "text": "I finished by modelling the bags and meal box in 3D to show the brand on the things a customer would carry home. The render at the top of this page is the result."
-        }
-      ]
-    },
-    {
-      "id": "northstar",
-      "fit": "contain",
-      "category": "design",
-      "title": "NorthStar Racing — Logo",
-      "status": "",
-      "year": "2025",
-      "description": "Logo and identity variations for NorthStar Racing, across light, dark and colour treatments.",
-      "image": "assets/work/northstar-448ebfec.jpg",
-      "media": "",
-      "tags": [
-        "Logo",
-        "Motorsport",
-        "Identity"
-      ],
-      "links": [
-        {
-          "label": "Northstar Racing Instagram",
-          "url": "https://www.instagram.com/northstar_racing_team/",
-          "secondary": false
-        }
-      ],
-      "featured": true,
-      "gallery": [
-        "assets/work/northstar-11d7ae4e.jpg",
-        "assets/work/northstar-54ec8998.jpg",
-        "assets/work/northstar-0f553f4d.png"
-      ],
-      "story": [
-        {
-          "type": "heading",
-          "text": "Finding the north"
-        },
-        {
-          "type": "text",
-          "text": "NorthStar Racing needed a mark that could say \"north\" and still feel fast. I started with the simplest thing that points somewhere: a single arrowhead, split down the middle into two teals so it reads like a folded surface."
-        },
-        {
-          "type": "image",
-          "src": "assets/work/northstar-sketch-arrow.svg",
-          "caption": "The starting shape"
-        },
-        {
-          "type": "heading",
-          "text": "Two arrows make an N"
-        },
-        {
-          "type": "text",
-          "text": "Flipping a second arrowhead and setting it beside the first gave me the letter N without drawing a letter. Sharing an edge made it feel crowded, so I pulled the two halves apart and let the gap draw the diagonal."
-        },
-        {
-          "type": "pair",
-          "src": "assets/work/northstar-sketch-compass.svg",
-          "src2": "assets/work/northstar-sketch-pair.svg",
-          "caption": "Joined, then separated"
-        },
-        {
-          "type": "heading",
-          "text": "Cleaning it up"
-        },
-        {
-          "type": "text",
-          "text": "The sharp tips looked fragile, especially at small sizes. I tried trimming them flat, then moved to strokes of an even width, which hold up much better on a car or a stream overlay."
-        },
-        {
-          "type": "pair",
-          "src": "assets/work/northstar-sketch-trimmed.svg",
-          "src2": "assets/work/northstar-sketch-star.svg",
-          "caption": "Trimmed tips, then even strokes"
-        },
-        {
-          "type": "heading",
-          "text": "The final mark"
-        },
-        {
-          "type": "text",
-          "text": "The finished logo keeps the two-tone fold from the very first arrow and pairs it with a wide, squared wordmark. It comes stacked, horizontal and on its own, in light, dark and colour."
-        },
-        {
-          "type": "image",
-          "src": "assets/work/northstar-54ec8998.jpg",
-          "caption": "Stacked lockup"
-        },
-        {
-          "type": "image",
-          "src": "assets/work/northstar-448ebfec.jpg",
-          "caption": "Horizontal lockup"
-        },
-        {
-          "type": "text",
-          "text": "Northstar Racing has since grown into one of Turkey's top sim-racing teams and a global hub for emerging talent, all while carrying this simple, yet iconic brand mark."
         }
       ]
     },
