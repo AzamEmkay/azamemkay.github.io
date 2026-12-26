@@ -77,7 +77,7 @@
     .story-item{border:2px solid var(--ink);border-radius:10px;padding:10px;margin-bottom:10px;background:var(--card-2);}
     .story-head{display:flex;align-items:center;gap:6px;font-family:var(--font-display);font-weight:600;font-size:13.5px;}
     .story-head span{flex:1;}
-    .story-item input[type=text],.story-item textarea{margin-top:8px;}
+    .story-item input[type=text],.story-item input[type=number],.story-item textarea{margin-top:8px;}
     .story-item img{display:block;max-width:100%;max-height:140px;margin-top:8px;border:2px solid var(--ink);border-radius:6px;}
     .story-item img[hidden]{display:none;}
     .stat-row-e,.social-row-e{display:grid;grid-template-columns:1fr 1.4fr auto;gap:8px;margin-bottom:8px;}
@@ -136,6 +136,7 @@
       <div class="tab-btn active" data-tab="projects">projects</div>
       <div class="tab-btn" data-tab="site">site info</div>
       <div class="tab-btn" data-tab="categories">categories</div>
+      <div class="tab-btn" data-tab="packages">packages</div>
       <div class="tab-btn" data-tab="export">save &amp; publish</div>
     </div>
 
@@ -158,6 +159,16 @@
       <div class="card-box" style="max-width:720px">
         <h3>site &amp; profile</h3>
         <div id="site-form"></div>
+      </div>
+    </div>
+
+    <!-- PACKAGES -->
+    <div class="panel" id="panel-packages">
+      <div class="card-box" style="max-width:720px">
+        <h3>packages &amp; quotes</h3>
+        <div id="pack-form"></div>
+        <div id="pack-list"></div>
+        <button class="btn btn--ghost" id="btn-add-pack">+ add package</button>
       </div>
     </div>
 
@@ -730,7 +741,7 @@
     bindS("s-bubble", "heroBubbles", (v) => v.split("\n").map((x) => x.trim()).filter(Boolean)); bindS("s-tag", "tagline"); bindS("s-hits", "hitWords", (v) => v.split("\n").map((x) => x.trim()).filter(Boolean)); bindS("s-email", "email");
     bindS("s-about", "about", (v) => v.split("\n").map((x) => x.trim()).filter(Boolean));
 
-    renderStats(); renderSocials();
+    renderStats(); renderSocials(); renderPackForm();
     document.getElementById("add-stat").addEventListener("click", () => { s.stats = s.stats || []; s.stats.push({ value: "", label: "" }); save(); renderStats(); });
     document.getElementById("add-social").addEventListener("click", () => { s.socials = s.socials || []; s.socials.push({ label: "", url: "" }); save(); renderSocials(); });
   }
@@ -756,6 +767,90 @@
       box.appendChild(r);
     });
   }
+
+  /* ---------- packages ---------- */
+  const CURRENCIES = ["AED", "USD", "EUR", "GBP", "INR", "PKR", "SAR", "QAR", "CAD", "AUD"];
+
+  function services() {
+    DB.services = DB.services || { published: false, baseCurrency: "AED", packages: [] };
+    DB.services.packages = DB.services.packages || [];
+    return DB.services;
+  }
+
+  function renderPackForm() {
+    const s = services();
+    const base = s.baseCurrency || "AED";
+    const host = document.getElementById("pack-form");
+    host.innerHTML =
+      "<label class='inline' style='margin-bottom:12px'><input type='checkbox' id='k-pub'" + (s.published ? " checked" : "") + "> show packages on the live site</label>" +
+      "<div class='row2'>" +
+        "<label class='fld'>page title<input type='text' id='k-title' value='" + esc(s.title) + "' placeholder='work with me'></label>" +
+        "<label class='fld'>your currency<span class='hint'>the one you type prices in</span><select id='k-cur'>" +
+          (CURRENCIES.includes(base) ? CURRENCIES : [base].concat(CURRENCIES)).map((c) =>
+            "<option" + (c === base ? " selected" : "") + ">" + esc(c) + "</option>").join("") +
+        "</select></label>" +
+      "</div>" +
+      "<label class='fld'>intro<textarea id='k-intro'>" + esc(s.intro) + "</textarea></label>" +
+      "<label class='fld'>small print<span class='hint'>shown under the packages</span><input type='text' id='k-note' value='" + esc(s.note) + "'></label>";
+    const bindK = (id, key) => {
+      const n = document.getElementById(id);
+      n.addEventListener(n.type === "checkbox" || n.tagName === "SELECT" ? "change" : "input", () => {
+        s[key] = n.type === "checkbox" ? n.checked : n.value;
+        save();
+      });
+    };
+    bindK("k-pub", "published"); bindK("k-title", "title"); bindK("k-cur", "baseCurrency");
+    bindK("k-intro", "intro"); bindK("k-note", "note");
+    renderPackList();
+  }
+
+  function renderPackList() {
+    const list = services().packages;
+    const box = document.getElementById("pack-list");
+    box.innerHTML = "";
+    list.forEach((k, i) => {
+      const item = document.createElement("div");
+      item.className = "story-item";
+      item.innerHTML =
+        "<div class='story-head'><span>package " + (i + 1) + "</span>" +
+          "<button class='iconbtn' data-mv='-1' title='Move up'>\u2191</button>" +
+          "<button class='iconbtn' data-mv='1' title='Move down'>\u2193</button>" +
+          "<button class='iconbtn danger' data-rm='1' title='Remove'>\u2715</button></div>" +
+        "<input type='text' data-k='name' placeholder='name' value='" + esc(k.name) + "'>" +
+        "<div class='row2'>" +
+          "<input type='number' min='0' step='any' data-k='price' placeholder='price (empty = on request)' value='" + esc(k.price) + "'>" +
+          "<input type='text' data-k='unit' placeholder='e.g. per project' value='" + esc(k.unit) + "'>" +
+        "</div>" +
+        "<input type='text' data-k='description' placeholder='one-line description' value='" + esc(k.description) + "'>" +
+        "<textarea data-k='features' placeholder='what you get, one per line'>" + esc((k.features || []).join("\n")) + "</textarea>" +
+        "<label class='inline' style='margin-top:6px'><input type='checkbox' data-k='highlight'" + (k.highlight ? " checked" : "") + "> mark as popular</label>";
+      item.querySelectorAll("[data-k]").forEach((n) => {
+        const key = n.dataset.k;
+        n.addEventListener(n.type === "checkbox" ? "change" : "input", () => {
+          if (n.type === "checkbox") k[key] = n.checked;
+          else if (key === "features") k[key] = n.value.split("\n").map((x) => x.trim()).filter(Boolean);
+          else if (key === "price") k[key] = n.value === "" ? "" : Number(n.value);
+          else k[key] = n.value;
+          save();
+        });
+      });
+      item.querySelector("[data-rm]").addEventListener("click", () => {
+        if (!confirm("Remove this package?")) return;
+        list.splice(i, 1); save(); renderPackList();
+      });
+      item.querySelectorAll("[data-mv]").forEach((b) => b.addEventListener("click", () => {
+        const j = i + (+b.dataset.mv);
+        if (j < 0 || j >= list.length) return;
+        list[i] = list[j]; list[j] = k;
+        save(); renderPackList();
+      }));
+      box.appendChild(item);
+    });
+  }
+  document.getElementById("btn-add-pack").addEventListener("click", () => {
+    services().packages.push({ id: uid(), name: "New package", price: "", unit: "per project", description: "", features: [] });
+    save(); renderPackList();
+  });
 
   /* ---------- categories form ---------- */
   function renderCatForm() {

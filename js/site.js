@@ -786,6 +786,19 @@
     renderSocials(data);
   }
 
+  /** Packages are public once published; before that, only the owner sees them. */
+  function packagesVisible(data) {
+    const s = data.services;
+    if (!s || !(s.packages || []).length) return false;
+    if (s.published) return true;
+    let preview = false;
+    try {
+      preview = /[?&]preview=1\b/.test(location.search) && !!localStorage.getItem("indiezam_portfolio_draft");
+    } catch (e) {}
+    return preview || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  }
+  window.izPackagesVisible = packagesVisible;
+
   /* ---------- nav (data-driven: one link per category) ---------- */
   function buildNav(data) {
     const links = $(".nav-links");
@@ -799,6 +812,9 @@
         const active = (page === "category" || page === "project") && curCat === c.id ? ' class="active"' : "";
         parts.push('<li><a href="' + catHref(c) + '"' + active + ">" + esc((c.label || "").toLowerCase()) + "</a></li>");
       });
+      if (packagesVisible(data)) {
+        parts.push('<li><a href="packages.html"' + (page === "packages" ? ' class="active"' : "") + ">packages</a></li>");
+      }
       const aboutHref = page === "home" ? "#about" : "index.html#about";
       parts.push('<li><a href="' + aboutHref + '">about</a></li>');
       const email = (data.site && data.site.email) || "";
@@ -852,6 +868,7 @@
     if (page === "home") renderHome(data);
     else if (page === "category") renderCategoryPage(data);
     else if (page === "project") renderProjectPage(data);
+    else if (page === "packages") renderSocials(data);
     else if (page === "games") renderGamesPage(data);
     else if (page === "design") renderDesignPage(data);
     document.dispatchEvent(new CustomEvent("site:ready", { detail: data }));

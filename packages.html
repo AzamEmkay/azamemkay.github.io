@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>indieZAM</title>
+  <meta name="description" content="Design packages and quotes — Azam Emkay (indieZAM)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Azam Emkay — indieZAM" />
+  <meta property="og:description" content="Graphic design, motion graphics, car liveries and indie games by Azam Emkay." />
+  <meta property="og:url" content="https://azamemkay.github.io/packages.html" />
+  <meta property="og:image" content="https://azamemkay.github.io/assets/yamdevbann.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/yamdev.png" />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    // Arriving through the pixel wipe: stay covered until fx.js takes over.
+    try {
+      if (sessionStorage.getItem("iz_wipe")) {
+        document.documentElement.classList.add("wiping");
+        setTimeout(function () { document.documentElement.classList.remove("wiping"); }, 1500);
+      }
+    } catch (e) {}
+  </script>
+</head>
+
+<body data-page="packages">
+
+  <!-- ===== NAV (built by site.js from categories) ===== -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="index.html">
+        <img src="assets/logo.png" alt="indieZAM logo" />
+        <span data-brand-name>indieZAM</span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle menu">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">home</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== PAGE HEADER ===== -->
+  <header class="page-head">
+    <div class="wrap">
+      <a class="btn btn--ghost back" href="index.html"><span class="arrow">&#8592;</span> back home</a><br>
+      <span class="eyebrow">packages</span>
+      <h1 class="section-title" id="pack-title">work with me</h1>
+      <p class="section-sub" id="pack-lead"></p>
+    </div>
+  </header>
+
+  <main class="section" style="padding-top:0" id="pack-main">
+    <div class="wrap">
+      <p class="pack-draft" id="pack-draft" hidden>Draft: only you can see this. Tick "show packages on the live site" in admin when the prices are right.</p>
+      <div class="pack-bar">
+        <a class="btn" href="#quote">get a quotation <span class="arrow">&#8595;</span></a>
+        <label class="pack-picker">currency <select id="pack-currency"></select></label>
+      </div>
+      <div class="pack-grid" id="pack-grid"></div>
+      <p class="pack-small" id="pack-note"></p>
+      <p class="pack-small" id="rate-line">Converted prices are estimates. <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a></p>
+
+      <section class="quote-box" id="quote">
+        <h2>get a quotation</h2>
+        <p>Tell me what you need and I'll reply with a price.</p>
+        <form id="quote-form">
+          <div class="quote-row">
+            <label>your name<input type="text" name="name" required autocomplete="name"></label>
+            <label>your email<input type="email" name="email" required autocomplete="email"></label>
+          </div>
+          <div class="quote-row">
+            <label>package<select name="pack"></select></label>
+            <label>needed by (optional)<input type="date" name="deadline"></label>
+          </div>
+          <label>what do you need?<textarea name="details" rows="5" required maxlength="1200"></textarea></label>
+          <button class="btn btn--dark" type="submit">write the email <span class="arrow">&#8599;</span></button>
+        </form>
+        <div id="quote-after" hidden>
+          <p>Your email app should open with the message filled in. Press send there. If nothing opened, copy it and send it to <b id="quote-email"></b>.</p>
+          <button class="btn btn--ghost" type="button" id="quote-copy">copy message</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="fsocial" id="footer-social"></div>
+    <div>&copy; <span id="year">2026</span> indieZAM — Azam Emkay. Made with pixels &amp; apples.</div>
+  </footer>
+
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script src="js/site.js"></script>
+  <script src="js/packages.js"></script>
+  <script src="js/fx.js"></script>
+</body>
+</html>

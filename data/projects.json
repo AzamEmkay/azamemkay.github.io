@@ -55,6 +55,57 @@
       "Boing!"
     ]
   },
+  "services": {
+    "published": true,
+    "title": "work with me",
+    "intro": "Pick a starting point, or tell me what you have in mind.",
+    "baseCurrency": "AED",
+    "note": "Prices are starting points. The final quote depends on the scope.",
+    "packages": [
+      {
+        "id": "logo",
+        "name": "Logo & identity",
+        "price": 120,
+        "unit": "starting price",
+        "description": "A mark and the basics to use it.",
+        "features": [
+          "Logo concepts",
+          "Colour and type choices",
+          "Light, dark and colour versions",
+          "3 Revisions"
+        ],
+        "highlight": true
+      },
+      {
+        "id": "event",
+        "name": "Event graphics",
+        "price": 500,
+        "unit": "starting price",
+        "description": "Everything to announce and run an event.",
+        "features": [
+          "Poster and key art",
+          "Social media sizes",
+          "Broadcast graphics",
+          "2 Revisions"
+        ],
+        "highlight": true
+      },
+      {
+        "id": "livery",
+        "name": "Car livery",
+        "price": 70,
+        "unit": "per car",
+        "description": "A sim-racing livery for your team.",
+        "features": [
+          "Design concept",
+          "Sponsor placement",
+          "Game-ready files",
+          "3 Revisions"
+        ],
+        "highlight": true
+      }
+    ]
+  },
   "categories": [
     {
       "id": "games",
@@ -146,7 +197,83 @@
         "assets/work/bathurst-poster-f2fa230b.jpg"
       ],
       "featured": true,
-      "fit": "contain"
+      "fit": "contain",
+      "story": [
+        {
+          "type": "heading",
+          "text": "The brief"
+        },
+        {
+          "type": "text",
+          "text": "I was asked to make the marketing graphics for a 12 hour sim race at Bathurst: the poster, the pre-qualifying announcement, the starting grid, the results and a card for each car."
+        },
+        {
+          "type": "text",
+          "text": "Everything had to feel like one event. A cyan and pink stripe frames each graphic, with the same condensed type and the #ConquerTheMountain tag, so a post is recognisable before you read it."
+        },
+        {
+          "type": "heading",
+          "text": "Before the race"
+        },
+        {
+          "type": "image",
+          "src": "assets/work/bathurst-poster-05b24ce7.jpg",
+          "caption": "Pre-qualifying announcement"
+        },
+        {
+          "type": "heading",
+          "text": "The cars"
+        },
+        {
+          "type": "text",
+          "text": "Each car got the same layout: the maker's name set large behind the car, the model in the corner and power, torque and weight underneath, so drivers can compare them at a glance."
+        },
+        {
+          "type": "pair",
+          "src": "assets/work/bathurst-poster-fa5d4c79.jpg",
+          "src2": "assets/work/bathurst-poster-56b284e0.jpg",
+          "caption": "Acura and Audi"
+        },
+        {
+          "type": "pair",
+          "src": "assets/work/bathurst-poster-3a791ba4.jpg",
+          "src2": "assets/work/bathurst-poster-3aa3fd4a.jpg",
+          "caption": "Lamborghini and Lexus"
+        },
+        {
+          "type": "image",
+          "src": "assets/work/bathurst-poster-dda58b34.jpg",
+          "caption": "Mercedes"
+        },
+        {
+          "type": "heading",
+          "text": "Grid and results"
+        },
+        {
+          "type": "text",
+          "text": "With twenty entries, the grid and results are split over two slides each. The rows stay plain and high contrast so team names and numbers read on a phone."
+        },
+        {
+          "type": "pair",
+          "src": "assets/work/bathurst-poster-9a008c04.jpg",
+          "src2": "assets/work/bathurst-poster-ca1957eb.jpg",
+          "caption": "Starting grid"
+        },
+        {
+          "type": "pair",
+          "src": "assets/work/bathurst-poster-b6bb4a20.jpg",
+          "src2": "assets/work/bathurst-poster-f2fa230b.jpg",
+          "caption": "Race results"
+        },
+        {
+          "type": "heading",
+          "text": "On the stream"
+        },
+        {
+          "type": "text",
+          "text": "The same look carried into the broadcast, with an intro, sponsor display, full course yellow overlay, commentator frames and a track map."
+        }
+      ]
     },
     {
       "id": "sense",
@@ -168,6 +295,48 @@
         "assets/work/sense-4cc20362.jpg",
         "assets/work/sense-3785c16b.jpg",
         "assets/work/sense-6c65fb57.jpg"
+      ],
+      "story": [
+        {
+          "type": "heading",
+          "text": "The brief"
+        },
+        {
+          "type": "text",
+          "text": "I was asked to create an earthy, welcoming identity for Sense, a natural skincare line."
+        },
+        {
+          "type": "heading",
+          "text": "Three leaves, one mark"
+        },
+        {
+          "type": "text",
+          "text": "The mark combines three leaves in sand, olive and sage. Under it sits a high contrast serif that gives the name a premium feel without losing the softness."
+        },
+        {
+          "type": "pair",
+          "src": "assets/work/sense-6c65fb57.jpg",
+          "src2": "assets/work/sense-4cc20362.jpg",
+          "caption": "On light and on dark"
+        },
+        {
+          "type": "heading",
+          "text": "Into 3D"
+        },
+        {
+          "type": "text",
+          "text": "I modelled and rendered the packaging in 3D to see the identity on a real object. The jar keeps to the same palette, and the leaves return large on the lid."
+        },
+        {
+          "type": "image",
+          "src": "assets/work/sense-d3149117.jpg",
+          "caption": "Opened up"
+        },
+        {
+          "type": "image",
+          "src": "assets/work/sense-3785c16b.jpg",
+          "caption": "The lid from above"
+        }
       ]
     },
     {
@@ -191,6 +360,61 @@
         "assets/work/elixr-bc84d1b4.jpg",
         "assets/work/elixr-cdaa5418.jpg",
         "assets/work/elixr-61ebec67.jpg"
+      ],
+      "story": [
+        {
+          "type": "heading",
+          "text": "The brief"
+        },
+        {
+          "type": "text",
+          "text": "This was a project to create an FMCG product. I landed on an energy drink."
+        },
+        {
+          "type": "heading",
+          "text": "The look"
+        },
+        {
+          "type": "text",
+          "text": "The design takes its cues from modern energy drinks, with my own twist: a faceted magenta pattern on black, a large V cutting down the can and a sharp green wordmark."
+        },
+        {
+          "type": "image",
+          "src": "assets/work/elixr-0fdd0b40.jpg",
+          "caption": "Up close"
+        },
+        {
+          "type": "heading",
+          "text": "Into 3D"
+        },
+        {
+          "type": "text",
+          "text": "I built the can in 3D and lit it against hard stripes, so the colours stand out from the dark."
+        },
+        {
+          "type": "pair",
+          "src": "assets/work/elixr-e5d67ae3.jpg",
+          "src2": "assets/work/elixr-bc84d1b4.jpg",
+          "caption": "Front and lid"
+        },
+        {
+          "type": "image",
+          "src": "assets/work/elixr-cdaa5418.jpg",
+          "caption": "In motion"
+        },
+        {
+          "type": "heading",
+          "text": "The small print"
+        },
+        {
+          "type": "text",
+          "text": "A can isn't convincing without its back: supplement facts, ingredients, barcode and maker's details are all there."
+        },
+        {
+          "type": "image",
+          "src": "assets/work/elixr-61ebec67.jpg",
+          "caption": "Back of the can"
+        }
       ]
     },
     {
@@ -210,6 +434,59 @@
       "links": [],
       "gallery": [
         "assets/work/prep-3fa49d5d.jpg"
+      ],
+      "story": [
+        {
+          "type": "heading",
+          "text": "The brief"
+        },
+        {
+          "type": "text",
+          "text": "This was a project where I was asked to make my own brand. I made PREP, a meal prep brand for fitness."
+        },
+        {
+          "type": "heading",
+          "text": "The logo"
+        },
+        {
+          "type": "text",
+          "text": "The letters sit tight together, like a meal box that's been packed, and half a dumbbell rests on top."
+        },
+        {
+          "type": "image",
+          "src": "assets/work/prep-wordmark.svg",
+          "caption": "The wordmark"
+        },
+        {
+          "type": "text",
+          "text": "For small spaces the same letters stack into a box, with the weights on either side."
+        },
+        {
+          "type": "image",
+          "src": "assets/work/prep-icon.svg",
+          "caption": "The boxed version"
+        },
+        {
+          "type": "heading",
+          "text": "Colour and type"
+        },
+        {
+          "type": "text",
+          "text": "Greens keep it fresh and food related, with a brighter set for dark backgrounds. The type is Moki Base."
+        },
+        {
+          "type": "image",
+          "src": "assets/work/prep-3fa49d5d.jpg",
+          "caption": "Light and dark palettes"
+        },
+        {
+          "type": "heading",
+          "text": "Into 3D"
+        },
+        {
+          "type": "text",
+          "text": "I finished by modelling the bags and meal box in 3D to show the brand on the things a customer would carry home. The render at the top of this page is the result."
+        }
       ]
     },
     {
@@ -239,6 +516,67 @@
         "assets/work/northstar-11d7ae4e.jpg",
         "assets/work/northstar-54ec8998.jpg",
         "assets/work/northstar-0f553f4d.png"
+      ],
+      "story": [
+        {
+          "type": "heading",
+          "text": "Finding the north"
+        },
+        {
+          "type": "text",
+          "text": "NorthStar Racing needed a mark that could say \"north\" and still feel fast. I started with the simplest thing that points somewhere: a single arrowhead, split down the middle into two teals so it reads like a folded surface."
+        },
+        {
+          "type": "image",
+          "src": "assets/work/northstar-sketch-arrow.svg",
+          "caption": "The starting shape"
+        },
+        {
+          "type": "heading",
+          "text": "Two arrows make an N"
+        },
+        {
+          "type": "text",
+          "text": "Flipping a second arrowhead and setting it beside the first gave me the letter N without drawing a letter. Sharing an edge made it feel crowded, so I pulled the two halves apart and let the gap draw the diagonal."
+        },
+        {
+          "type": "pair",
+          "src": "assets/work/northstar-sketch-compass.svg",
+          "src2": "assets/work/northstar-sketch-pair.svg",
+          "caption": "Joined, then separated"
+        },
+        {
+          "type": "heading",
+          "text": "Cleaning it up"
+        },
+        {
+          "type": "text",
+          "text": "The sharp tips looked fragile, especially at small sizes. I tried trimming them flat, then moved to strokes of an even width, which hold up much better on a car or a stream overlay."
+        },
+        {
+          "type": "pair",
+          "src": "assets/work/northstar-sketch-trimmed.svg",
+          "src2": "assets/work/northstar-sketch-star.svg",
+          "caption": "Trimmed tips, then even strokes"
+        },
+        {
+          "type": "heading",
+          "text": "The final mark"
+        },
+        {
+          "type": "text",
+          "text": "The finished logo keeps the two-tone fold from the very first arrow and pairs it with a wide, squared wordmark. It comes stacked, horizontal and on its own, in light, dark and colour."
+        },
+        {
+          "type": "image",
+          "src": "assets/work/northstar-54ec8998.jpg",
+          "caption": "Stacked lockup"
+        },
+        {
+          "type": "image",
+          "src": "assets/work/northstar-448ebfec.jpg",
+          "caption": "Horizontal lockup"
+        }
       ]
     },
     {
@@ -255,7 +593,43 @@
         "Logo",
         "Branding"
       ],
-      "links": []
+      "links": [],
+      "story": [
+        {
+          "type": "heading",
+          "text": "The brief"
+        },
+        {
+          "type": "text",
+          "text": "HTJ is a travel booking app. The client asked for a simple logo, so I kept it simple."
+        },
+        {
+          "type": "heading",
+          "text": "The letters"
+        },
+        {
+          "type": "text",
+          "text": "The T and the J are drawn so that together they frame a space shaped like a tablet."
+        },
+        {
+          "type": "image",
+          "src": "assets/work/htj-letters.svg",
+          "caption": "The initials"
+        },
+        {
+          "type": "heading",
+          "text": "The plane"
+        },
+        {
+          "type": "text",
+          "text": "A plane goes inside that screen. In one mark it says travel, and that it's an app."
+        },
+        {
+          "type": "image",
+          "src": "assets/work/htj-mark.svg",
+          "caption": "The finished mark"
+        }
+      ]
     },
     {
       "id": "pmy2wisfuzpfp",

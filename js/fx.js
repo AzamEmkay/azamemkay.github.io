@@ -223,7 +223,7 @@
       var a = e.target.closest && e.target.closest("a[href]");
       if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       if (a.target === "_blank" || a.hasAttribute("download") || a.origin !== location.origin) return;
-      if (a.hash || !/(\/|index\.html|category\.html|project\.html)$/.test(a.pathname) || a.href === location.href) return;
+      if (a.hash || !/(\/|index\.html|category\.html|project\.html|packages\.html)$/.test(a.pathname) || a.href === location.href) return;
       e.preventDefault();
       try { sessionStorage.setItem("iz_wipe", "1"); } catch (err) {}
       curtain().className = "in";
