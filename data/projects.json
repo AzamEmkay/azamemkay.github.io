@@ -58,14 +58,14 @@
   "services": {
     "published": true,
     "title": "work with me",
-    "intro": "Pick a starting point, or tell me what you have in mind.",
-    "baseCurrency": "AED",
+    "intro": "Pick a starting point, or tell me what you have in mind!",
+    "baseCurrency": "USD",
     "note": "Prices are starting points. The final quote depends on the scope.",
     "packages": [
       {
         "id": "logo",
         "name": "Logo & identity",
-        "price": 120,
+        "price": 40,
         "unit": "starting price",
         "description": "A mark and the basics to use it.",
         "features": [
@@ -79,7 +79,7 @@
       {
         "id": "event",
         "name": "Event graphics",
-        "price": 500,
+        "price": 150,
         "unit": "starting price",
         "description": "Everything to announce and run an event.",
         "features": [
@@ -88,12 +88,12 @@
           "Broadcast graphics",
           "2 Revisions"
         ],
-        "highlight": true
+        "highlight": false
       },
       {
         "id": "livery",
         "name": "Car livery",
-        "price": 70,
+        "price": 20,
         "unit": "per car",
         "description": "A sim-racing livery for your team.",
         "features": [
@@ -102,7 +102,7 @@
           "Game-ready files",
           "3 Revisions"
         ],
-        "highlight": true
+        "highlight": false
       }
     ]
   },
