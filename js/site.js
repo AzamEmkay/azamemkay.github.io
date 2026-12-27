@@ -637,9 +637,7 @@
 
     // contact email
     document.querySelectorAll("[data-email]").forEach((a) => {
-      if (packagesVisible(data)) {
-        a.href = "packages#quote";
-      } else if (hasText(s.email)) {
+      if (hasText(s.email)) {
         a.href = gmailLink(s.email);
         a.target = "_blank";
         a.rel = "noopener";
@@ -837,8 +835,7 @@
       parts.push('<li><a href="' + aboutHref + '">about</a></li>');
       const email = (data.site && data.site.email) || "";
       let contact = "";
-      if (packagesVisible(data)) contact = ' href="packages#quote"';
-      else if (hasText(email)) contact = ' href="' + esc(gmailLink(email)) + '" target="_blank" rel="noopener"';
+      if (hasText(email)) contact = ' href="' + esc(gmailLink(email)) + '" target="_blank" rel="noopener"';
       parts.push('<li class="nav-cta"><a class="btn btn--dark"' + contact + ">email me <span class=\"arrow\">\u2197</span></a></li>");
       links.innerHTML = parts.join("");
     }
