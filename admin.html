@@ -129,6 +129,7 @@
       <div class="spacer"></div>
       <a class="btn btn--ghost" href="index.html" target="_blank">view site <span class="arrow">&#8599;</span></a>
       <button class="btn btn--ghost" id="btn-preview">live preview <span class="arrow">&#8599;</span></button>
+      <button class="btn" id="btn-finish">finish &amp; close</button>
       <button class="btn" id="btn-export">export projects.json <span class="arrow">&#8595;</span></button>
     </div>
 
@@ -189,10 +190,12 @@
       <div class="card-box" style="max-width:820px">
         <h3>save &amp; publish</h3>
         <div class="note">
-          <b>How publishing works.</b> Your changes are saved in this browser automatically. To make them live on your
-          website, click <b>Download projects.json</b> below, then replace <code>data/projects.json</code> in your
-          GitHub repo with the downloaded file and commit it (drag &amp; drop on github.com works too).
+          <b>How publishing works.</b> When admin runs from <code>start-admin.bat</code>, your changes are written
+          into <code>data/projects.json</code> for you (if the box below is ticked). To make them live, commit and push
+          that file. Without the local server, use <b>Download projects.json</b> and replace the file yourself.
         </div>
+        <label class="inline" style="margin-bottom:8px"><input type="checkbox" id="opt-reload"> reload from site when admin opens</label>
+        <label class="inline" style="margin-bottom:14px"><input type="checkbox" id="opt-write"> save changes straight into data/projects.json</label>
         <div class="actions" style="margin-bottom:14px">
           <button class="btn" id="btn-download">download projects.json <span class="arrow">&#8595;</span></button>
           <button class="btn btn--ghost" id="btn-copy">copy JSON</button>
@@ -263,20 +266,99 @@
   }
 
   /* ---------- load / save ---------- */
-  async function loadData() {
-    const local = localStorage.getItem(STORAGE_KEY);
-    if (local) {
-      try { return JSON.parse(local); } catch (e) { /* ignore */ }
-    }
+  const BASE_KEY = "indiezam_admin_base";  // the projects.json text the draft started from
+  const OPTS_KEY = "indiezam_admin_opts";
+  const isLocal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const opts = { autoReload: true, autoWrite: true };
+  try { Object.assign(opts, JSON.parse(localStorage.getItem(OPTS_KEY))); } catch (e) {}
+  let base = null;          // what projects.json held when we last read or wrote it
+  let needsConfirm = false; // edited since the last "finish"
+  let writeTimer = null;
+  let writing = Promise.resolve(true);
+
+  const clock = () => new Date().toLocaleTimeString();
+  const status = (text) => { document.getElementById("save-state").textContent = text; };
+  function setBase(text) {
+    base = text;
+    try {
+      if (text == null) localStorage.removeItem(BASE_KEY);
+      else localStorage.setItem(BASE_KEY, text);
+    } catch (e) {}
+  }
+  function sameData(a, b) {
+    try { return JSON.stringify(normalize(JSON.parse(a))) === JSON.stringify(normalize(JSON.parse(b))); }
+    catch (e) { return false; }
+  }
+  async function readFile() {
     const res = await fetch(DATA_URL, { cache: "no-store" });
-    return await res.json();
+    if (!res.ok) throw new Error("projects.json: " + res.status);
+    return await res.text();
+  }
+  async function loadData() {
+    const file = await readFile();
+    const draft = localStorage.getItem(STORAGE_KEY);
+    const known = localStorage.getItem(BASE_KEY);
+    let useDraft = false;
+    if (draft) {
+      const inFile = sameData(draft, file);
+      const edited = !inFile && !(known && sameData(draft, known));
+      if (!opts.autoReload) {
+        useDraft = true;
+        base = inFile ? file : known;
+      } else if (edited && !confirm("This browser has changes that are not in projects.json.\n\n" +
+          "OK: discard them and load from site.\nCancel: keep them.")) {
+        useDraft = true;
+        setBase(file);
+      }
+    }
+    if (useDraft) {
+      try { return JSON.parse(draft); } catch (e) { /* fall through to the file */ }
+    }
+    localStorage.removeItem(STORAGE_KEY);
+    setBase(file);
+    return JSON.parse(file);
+  }
+
+  /* Write the draft into data/projects.json through tools/serve.py. */
+  function writeFile() {
+    clearTimeout(writeTimer);
+    writeTimer = null;
+    writing = writing.then(async () => {
+      const text = JSON.stringify(DB, null, 2);
+      if (base != null && sameData(text, base)) return true;
+      try {
+        const res = await fetch("api/save", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Admin": "1" },
+          body: JSON.stringify({ text, base })
+        });
+        if (res.ok) {
+          setBase(text);
+          status("\u2713 saved to projects.json " + clock());
+          return true;
+        }
+        status(res.status === 409 || res.status === 400
+          ? "NOT in projects.json: the file changed on disk. Export if needed, then reload from site."
+          : "NOT in projects.json: close the server window and run start-admin.bat again.");
+      } catch (e) {
+        status("NOT in projects.json: is the local server running?");
+      }
+      return false;
+    });
+    return writing;
   }
   function save() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(DB));
       markSaved();
+      if (base == null || !sameData(JSON.stringify(DB), base)) needsConfirm = true;
     } catch (e) {
       document.getElementById("save-state").textContent = "NOT saved in browser (data too large) \u2014 export before closing";
+      needsConfirm = true;
+    }
+    if (isLocal && opts.autoWrite) {
+      clearTimeout(writeTimer);
+      writeTimer = setTimeout(writeFile, 600);
     }
     refreshJsonOut();
   }
@@ -791,7 +873,8 @@
         "</select></label>" +
       "</div>" +
       "<label class='fld'>intro<textarea id='k-intro'>" + esc(s.intro) + "</textarea></label>" +
-      "<label class='fld'>small print<span class='hint'>shown under the packages</span><input type='text' id='k-note' value='" + esc(s.note) + "'></label>";
+      "<label class='fld'>small print<span class='hint'>shown under the packages</span><input type='text' id='k-note' value='" + esc(s.note) + "'></label>" +
+      "<label class='fld'>web3forms access key<span class='hint'>sends quote requests to your inbox. empty = the form opens Gmail instead</span><input type='text' id='k-key' value='" + esc(s.formKey) + "'></label>";
     const bindK = (id, key) => {
       const n = document.getElementById(id);
       n.addEventListener(n.type === "checkbox" || n.tagName === "SELECT" ? "change" : "input", () => {
@@ -800,7 +883,7 @@
       });
     };
     bindK("k-pub", "published"); bindK("k-title", "title"); bindK("k-cur", "baseCurrency");
-    bindK("k-intro", "intro"); bindK("k-note", "note");
+    bindK("k-intro", "intro"); bindK("k-note", "note"); bindK("k-key", "formKey");
     renderPackList();
   }
 
@@ -918,10 +1001,18 @@
       catch (e) { toast("Copy failed — select the text box manually."); }
     };
     document.getElementById("btn-preview").onclick = () => { save(); window.open("index.html?preview=1", "_blank"); };
+    wireSaving();
     document.getElementById("btn-reload").onclick = async () => {
       if (!confirm("Discard your local draft and reload the live projects.json?")) return;
+      clearTimeout(writeTimer);
+      writeTimer = null;
+      await writing;
+      const file = await readFile();
       localStorage.removeItem(STORAGE_KEY);
-      DB = normalize(await (await fetch(DATA_URL, { cache: "no-store" })).json());
+      setBase(file);
+      needsConfirm = false;
+      status("\u2713 loaded from site " + clock());
+      DB = normalize(JSON.parse(file));
       selectedId = null; renderProjectList(); renderSiteForm(); renderCatForm(); refreshJsonOut();
       toast("Reloaded from site");
     };
@@ -934,6 +1025,39 @@
         catch (err) { alert("Invalid JSON: " + err.message); }
       };
       r.readAsText(f);
+    });
+  }
+
+  /* ---------- automatic saving and closing ---------- */
+  function wireSaving() {
+    const bind = (id, key) => {
+      const box = document.getElementById(id);
+      box.checked = opts[key];
+      box.onchange = () => {
+        opts[key] = box.checked;
+        try { localStorage.setItem(OPTS_KEY, JSON.stringify(opts)); } catch (e) {}
+        if (key === "autoWrite" && box.checked && isLocal) writeFile();
+      };
+    };
+    bind("opt-reload", "autoReload");
+    bind("opt-write", "autoWrite");
+    const finish = document.getElementById("btn-finish");
+    document.getElementById("opt-write").disabled = !isLocal;
+    finish.hidden = !isLocal;
+    finish.onclick = async () => {
+      if (!confirm("Is everything done?\n\nOK saves projects.json and closes admin.")) return;
+      if (!(await writeFile())) return alert(document.getElementById("save-state").textContent);
+      needsConfirm = false;
+      window.close();
+      // Browsers only let a page close a tab that a script opened.
+      setTimeout(() => {
+        status("\u2713 all saved. You can close this tab now.");
+        toast("All saved. You can close this tab.");
+      }, 200);
+    };
+    window.addEventListener("beforeunload", (e) => {
+      if (writeTimer) writeFile();  // don't lose the last keystrokes
+      if (needsConfirm) { e.preventDefault(); e.returnValue = ""; }
     });
   }
 

@@ -3,21 +3,26 @@
 
 Run:   python tools/serve.py          then open http://localhost:8000
 
-Works like `python -m http.server`, plus one extra: images uploaded in
-admin.html are saved into assets/work/ instead of being embedded in
-projects.json. Listens on this computer only.
+Works like `python -m http.server`, plus two extras for admin.html: uploaded
+images are saved into assets/work/, and changes can be written straight to
+data/projects.json (the previous version is kept in tools/). Listens on this
+computer only.
 """
 import base64
 import hashlib
 import json
 import re
 import sys
+import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets" / "work"
+DATA = ROOT / "data" / "projects.json"
+BACKUP = ROOT / "tools" / "projects.backup.json"
+LOCK = threading.Lock()
 DATA_URI = re.compile(r"^data:image/(jpeg|png|gif|webp);base64,(.+)$", re.S)
 EXT = {"jpeg": "jpg", "png": "png", "gif": "gif", "webp": "webp"}
 MAX_BYTES = 30 * 1024 * 1024
@@ -45,7 +50,7 @@ class Handler(SimpleHTTPRequestHandler):
         port = self.server.server_address[1]
         local = {f"localhost:{port}", f"127.0.0.1:{port}"}
         # The custom header and Host check stop other websites from writing files.
-        if self.path != "/api/upload":
+        if self.path not in ("/api/upload", "/api/save"):
             return self.send_error(404)
         if self.headers.get("Host") not in local or self.headers.get("X-Admin") != "1":
             return self.send_error(403)
@@ -54,6 +59,8 @@ class Handler(SimpleHTTPRequestHandler):
             if not 0 < length <= MAX_BYTES:
                 return self.send_error(413)
             body = json.loads(self.rfile.read(length))
+            if self.path == "/api/save":
+                return self.save_data(body)
             match = DATA_URI.match(body["dataUrl"])
             blob = base64.b64decode(match.group(2), validate=True)
             name = re.sub(r"[^A-Za-z0-9_-]+", "-", str(body.get("name") or "upload"))[:60]
@@ -64,7 +71,26 @@ class Handler(SimpleHTTPRequestHandler):
         path = OUT / f"{name}-{hashlib.sha1(blob).hexdigest()[:8]}.{EXT[match.group(1)]}"
         path.write_bytes(blob)
 
-        reply = json.dumps({"path": path.relative_to(ROOT).as_posix()}).encode()
+        self.send_json({"path": path.relative_to(ROOT).as_posix()})
+
+    def save_data(self, body):
+        text, base = body["text"], body["base"]
+        data = json.loads(text)
+        if not isinstance(data["projects"], list) or not isinstance(data["site"], dict):
+            raise ValueError("not portfolio data")
+        with LOCK:
+            old = DATA.read_bytes()
+            # Refuse if the file changed since admin loaded it (git pull, another tab).
+            if old.decode("utf-8-sig") != base:
+                return self.send_error(409)
+            BACKUP.write_bytes(old)
+            temp = DATA.with_suffix(".tmp")
+            temp.write_bytes(text.encode("utf-8"))
+            temp.replace(DATA)
+        self.send_json({"ok": True})
+
+    def send_json(self, value):
+        reply = json.dumps(value).encode()
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(reply)))

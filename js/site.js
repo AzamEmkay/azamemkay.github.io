@@ -631,8 +631,12 @@
 
     // contact email
     document.querySelectorAll("[data-email]").forEach((a) => {
-      if (hasText(s.email)) {
-        a.href = "mailto:" + s.email;
+      if (packagesVisible(data)) {
+        a.href = "packages.html#quote";
+      } else if (hasText(s.email)) {
+        a.href = gmailLink(s.email);
+        a.target = "_blank";
+        a.rel = "noopener";
       }
     });
 
@@ -799,6 +803,14 @@
   }
   window.izPackagesVisible = packagesVisible;
 
+  /* Gmail's compose window, for visitors with no email app set up */
+  function gmailLink(to, subject, body) {
+    return "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to) +
+      (subject ? "&su=" + encodeURIComponent(subject) : "") +
+      (body ? "&body=" + encodeURIComponent(body) : "");
+  }
+  window.izGmailLink = gmailLink;
+
   /* ---------- nav (data-driven: one link per category) ---------- */
   function buildNav(data) {
     const links = $(".nav-links");
@@ -818,7 +830,10 @@
       const aboutHref = page === "home" ? "#about" : "index.html#about";
       parts.push('<li><a href="' + aboutHref + '">about</a></li>');
       const email = (data.site && data.site.email) || "";
-      parts.push('<li class="nav-cta"><a class="btn btn--dark"' + (hasText(email) ? ' href="mailto:' + esc(email) + '"' : "") + ">email me <span class=\"arrow\">\u2197</span></a></li>");
+      let contact = "";
+      if (packagesVisible(data)) contact = ' href="packages.html#quote"';
+      else if (hasText(email)) contact = ' href="' + esc(gmailLink(email)) + '" target="_blank" rel="noopener"';
+      parts.push('<li class="nav-cta"><a class="btn btn--dark"' + contact + ">email me <span class=\"arrow\">\u2197</span></a></li>");
       links.innerHTML = parts.join("");
     }
     const toggle = $(".nav-toggle");

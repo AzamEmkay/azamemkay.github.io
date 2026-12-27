@@ -6,6 +6,7 @@
   "use strict";
 
   const RATES_URL = "https://open.er-api.com/v6/latest/";
+  const SEND_URL = "https://api.web3forms.com/submit";
   const PICKED = "iz_currency";
   const CACHE = "iz_rates";
   const COMMON = ["AED", "USD", "EUR", "GBP", "INR", "PKR", "SAR", "QAR", "KWD", "OMR",
@@ -164,10 +165,29 @@
     document.getElementById("pack-note").textContent = s.note || "";
     document.getElementById("quote-email").textContent = email;
 
+    // With a Web3Forms key the request is sent from the page; without one it opens Gmail.
+    const key = String(s.formKey || "").trim();
+    const send = document.getElementById("quote-send");
+    const after = document.getElementById("quote-after");
+    const status = document.getElementById("quote-status");
+    const backup = document.getElementById("quote-backup");
+    const gmail = document.getElementById("quote-gmail");
+    const label = (text) => { send.firstChild.textContent = text + " "; };
+    const idle = key ? "send request" : "open in gmail";
+    label(idle);
+    document.getElementById("quote-privacy").hidden = !key;
+
+    function show(text, needBackup) {
+      status.textContent = text;
+      backup.hidden = !needBackup;
+      after.hidden = false;
+    }
+
     let message = "";
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const f = form.elements;
+      if (f.botcheck.checked || send.disabled) return;
       const chosen = list.find((p) => p.name === f.pack.value);
       const lines = ["Name: " + f.name.value, "Email: " + f.email.value, "Package: " + f.pack.value];
       if (chosen) {
@@ -179,9 +199,41 @@
       lines.push("", f.details.value);
       message = lines.join("\n");
       const subject = "Quote request: " + f.pack.value + " \u2014 " + f.name.value;
-      location.href = "mailto:" + email + "?subject=" + encodeURIComponent(subject) +
-        "&body=" + encodeURIComponent(message);
-      document.getElementById("quote-after").hidden = false;
+      gmail.href = window.izGmailLink(email, subject, message);
+
+      if (!key) {
+        window.open(gmail.href, "_blank", "noopener");
+        show("Gmail should open in a new tab with your message filled in. Press send there.", true);
+        return;
+      }
+
+      after.hidden = true;
+      send.disabled = true;
+      label("sending...");
+      const stop = new AbortController();
+      const timer = setTimeout(() => stop.abort(), 15000);
+      let sent = false;
+      try {
+        const res = await fetch(SEND_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: key, subject, from_name: "indieZAM website",
+            name: f.name.value, email: f.email.value, message
+          }),
+          signal: stop.signal
+        });
+        sent = (await res.json()).success === true;
+      } catch (err) {}
+      clearTimeout(timer);
+      send.disabled = false;
+      label(idle);
+      if (sent) {
+        form.reset();
+        show("Sent! I'll reply to your email.", false);
+      } else {
+        show("Sorry, that didn't send. Your message is still here.", true);
+      }
     });
 
     const copy = document.getElementById("quote-copy");
@@ -196,6 +248,13 @@
     });
 
     drawCards();
+
+    // "email me" buttons land here: pick the general option and bring the form into view
+    if (location.hash === "#quote") {
+      select.value = "something else";
+      document.getElementById("quote").scrollIntoView();
+    }
+
     loadRates(base).then((r) => {
       rates = r;
       if (r) drawCards();

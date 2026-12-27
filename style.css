@@ -483,6 +483,7 @@ footer .fsocial a:hover{background:var(--apple-300);}
 .quote-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
 #quote-after{margin-top:18px;}
 #quote-after p{margin-bottom:12px;overflow-wrap:anywhere;}
+.quote-actions{display:flex;flex-wrap:wrap;gap:12px;}
 @media(max-width:600px){.quote-row{grid-template-columns:1fr;}.quote-box{padding:20px;}}
 
 /* project story page */
