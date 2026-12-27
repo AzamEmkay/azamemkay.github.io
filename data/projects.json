@@ -133,7 +133,8 @@
       "icon": "🏎",
       "blurb": "Car design liveries for sim-racing teams",
       "longBlurb": "",
-      "home": true
+      "home": true,
+      "layout": "showcase"
     }
   ],
   "projects": [
@@ -205,7 +206,7 @@
         },
         {
           "type": "text",
-          "text": "NorthStar Racing needed a mark that could say \"north\" and still feel fast. I started with the simplest thing that points somewhere: a single arrowhead, split down the middle into two teals so it reads like a folded surface."
+          "text": "So NorthStar Racing asked me for a logo, and it had to say north while still feeling fast. I started with the simplest thing that points somewhere, which is an arrowhead. I split it down the middle into two teals, so it looks a bit like a folded surface."
         },
         {
           "type": "image",
@@ -218,7 +219,7 @@
         },
         {
           "type": "text",
-          "text": "Flipping a second arrowhead and setting it beside the first gave me the letter N without drawing a letter. Sharing an edge made it feel crowded, so I pulled the two halves apart and let the gap draw the diagonal."
+          "text": "Then I flipped a second arrowhead, put it next to the first one, and there was the N, without me actually drawing a letter. When the two shared an edge it felt crowded, so I pulled them apart and let the gap make the diagonal."
         },
         {
           "type": "pair",
@@ -232,7 +233,7 @@
         },
         {
           "type": "text",
-          "text": "The sharp tips looked fragile, especially at small sizes. I tried trimming them flat, then moved to strokes of an even width, which hold up much better on a car or a stream overlay."
+          "text": "The problem was the sharp tips. They looked fragile, especially when the logo got small. I tried cutting them flat first, and then moved to strokes that are the same width all the way through, which hold up much better on a car or a stream overlay."
         },
         {
           "type": "pair",
@@ -246,7 +247,7 @@
         },
         {
           "type": "text",
-          "text": "The finished logo keeps the two-tone fold from the very first arrow and pairs it with a wide, squared wordmark. It comes stacked, horizontal and on its own, in light, dark and colour."
+          "text": "For the final one, I kept the two-tone fold from that very first arrow and paired it with a wide, squared wordmark. I made it stacked, horizontal and on its own, in light, dark and colour, so the team has one for whatever they need."
         },
         {
           "type": "image",
@@ -260,7 +261,7 @@
         },
         {
           "type": "text",
-          "text": "Northstar Racing has since grown into one of Turkey's top sim-racing teams and a global hub for emerging talent, all while carrying this simple, yet iconic brand mark."
+          "text": "Since then, NorthStar Racing has grown into one of Turkey's top sim-racing teams and a global hub for new talent. And they're still carrying this mark, which is simple but iconic."
         }
       ]
     },
@@ -300,11 +301,11 @@
         },
         {
           "type": "text",
-          "text": "I was asked to make the marketing graphics for a 12 hour sim race at Bathurst: the poster, the pre-qualifying announcement, the starting grid, the results and a card for each car."
+          "text": "For this one I was asked to make all the marketing for a 12 hour sim race at Bathurst. That meant the poster, the pre-qualifying announcement, the starting grid, the results and a card for each car."
         },
         {
           "type": "text",
-          "text": "Everything had to feel like one event. A cyan and pink stripe frames each graphic, with the same condensed type and the #ConquerTheMountain tag, so a post is recognisable before you read it."
+          "text": "The main thing for me was that it all had to feel like one event. So every graphic got the same cyan and pink stripe, the same condensed type and the #ConquerTheMountain tag. You can tell it's this race before you even read it."
         },
         {
           "type": "heading",
@@ -321,7 +322,7 @@
         },
         {
           "type": "text",
-          "text": "Each car got the same layout: the maker's name set large behind the car, the model in the corner and power, torque and weight underneath, so drivers can compare them at a glance."
+          "text": "For the cars, I made one layout and used it for all of them. The maker's name sits big behind the car, the model goes in the corner and the power, torque and weight go underneath, so drivers can compare them quickly."
         },
         {
           "type": "pair",
@@ -346,7 +347,7 @@
         },
         {
           "type": "text",
-          "text": "With twenty entries, the grid and results are split over two slides each. The rows stay plain and high contrast so team names and numbers read on a phone."
+          "text": "There were twenty entries, so I split the grid and the results over two slides each. I kept the rows plain and high contrast, because most people are going to read them on a phone."
         },
         {
           "type": "pair",
@@ -366,7 +367,7 @@
         },
         {
           "type": "text",
-          "text": "The same look carried into the broadcast, with an intro, sponsor display, full course yellow overlay, commentator frames and a track map."
+          "text": "It didn't stop at posts either. I carried the same look into the broadcast, with an intro, a sponsor display, a full course yellow overlay, commentator frames and a track map."
         }
       ]
     },
@@ -398,7 +399,7 @@
         },
         {
           "type": "text",
-          "text": "I was asked to create an earthy, welcoming identity for Sense, a natural skincare product concept."
+          "text": "For Sense, a natural skincare concept, I was told to make something earthy and welcoming."
         },
         {
           "type": "heading",
@@ -406,7 +407,7 @@
         },
         {
           "type": "text",
-          "text": "The mark combines three leaves in sand, olive and sage. Under it sits a high contrast serif that gives the name a premium feel without losing the softness."
+          "text": "So I combined three leaves, in sand, olive and sage. Under them I used a very premium serif font, so the name feels expensive but still soft."
         },
         {
           "type": "pair",
@@ -420,7 +421,7 @@
         },
         {
           "type": "text",
-          "text": "I modelled and rendered the packaging in 3D to see the identity on a real object. The jar keeps to the same palette, and the leaves return large on the lid."
+          "text": "I also had to do the 3D for this one, which let me see the brand on an actual object. The jar sticks to the same colours, and the leaves come back nice and big on the lid."
         },
         {
           "type": "image",
@@ -434,7 +435,7 @@
         },
         {
           "type": "text",
-          "text": "The end result was a clean, minimalist identity that was easy on the eyes and screamed luxury."
+          "text": "What I ended up with is clean and minimal, easy on the eyes, and it screams luxury."
         }
       ]
     },
@@ -463,7 +464,7 @@
         },
         {
           "type": "text",
-          "text": "This was a project where I was asked to make my own brand. I made PREP, a meal prep brand for fitness."
+          "text": "This was a project where I was asked to make my own brand, so I made PREP, a meal prep brand for fitness."
         },
         {
           "type": "heading",
@@ -471,7 +472,7 @@
         },
         {
           "type": "text",
-          "text": "The letters sit tight together, like a meal box that's been packed, and half a dumbbell rests on top."
+          "text": "For the logo, I pushed the letters really close together so they look like a packed meal box. Then I put half a dumbbell on top, so you know it's about fitness too."
         },
         {
           "type": "image",
@@ -480,7 +481,7 @@
         },
         {
           "type": "text",
-          "text": "For small spaces the same letters stack into a box, with the weights on either side."
+          "text": "For smaller spaces, I stacked the same letters into a box and put the weights on either side."
         },
         {
           "type": "image",
@@ -493,7 +494,7 @@
         },
         {
           "type": "text",
-          "text": "Greens keep it fresh and food related, with a brighter set for dark backgrounds. The type is Moki Base."
+          "text": "I went with greens because they feel fresh and remind you of food, plus a brighter set for dark backgrounds. The font is Moki Base."
         },
         {
           "type": "image",
@@ -506,7 +507,7 @@
         },
         {
           "type": "text",
-          "text": "I finished by modelling the bags and meal box in 3D to show the brand on the things a customer would carry home. The render at the top of this page is the result."
+          "text": "Last part was the 3D. I modelled the bags and the meal box, so you can see the brand on the stuff a customer would actually carry home. The render at the top of this page is how it turned out."
         }
       ]
     },
@@ -539,7 +540,7 @@
         },
         {
           "type": "text",
-          "text": "This was a project to create an FMCG product. I landed on an energy drink."
+          "text": "This was a project where I was tasked with making an FMCG product, and I landed on an energy drink."
         },
         {
           "type": "heading",
@@ -547,7 +548,7 @@
         },
         {
           "type": "text",
-          "text": "The design takes its cues from modern energy drinks, with my own twist: a faceted magenta pattern on black, a large V cutting down the can and a sharp green wordmark."
+          "text": "I took inspiration from modern energy drinks, but I added my own twist to it. There's a faceted magenta pattern on black, a big V cutting down the can and a sharp green wordmark."
         },
         {
           "type": "image",
@@ -560,7 +561,7 @@
         },
         {
           "type": "text",
-          "text": "I built the can in 3D and lit it against hard stripes, so the colours stand out from the dark."
+          "text": "Then came the 3D. I built the can and lit it against hard stripes, so the colours really jump out of the dark."
         },
         {
           "type": "pair",
@@ -579,7 +580,7 @@
         },
         {
           "type": "text",
-          "text": "A can isn't convincing without its back: supplement facts, ingredients, barcode and maker's details are all there."
+          "text": "I didn't want to stop at the front, because a can isn't convincing without its back. So the supplement facts, ingredients, barcode and maker's details are all there."
         },
         {
           "type": "image",
@@ -588,7 +589,7 @@
         },
         {
           "type": "text",
-          "text": "This project ended up reaching the finalist spot in the SP Jain Dubai inter-school business challenge cup 2024."
+          "text": "And it paid off, because this project made it to the finals of the SP Jain Dubai inter-school business challenge cup 2024."
         }
       ]
     },
@@ -614,7 +615,7 @@
         },
         {
           "type": "text",
-          "text": "HTJ is a travel booking app. The client asked for a simple logo, so I kept it simple."
+          "text": "HTJ is a travel booking app, and the client asked me for a simple logo. So I kept it simple."
         },
         {
           "type": "heading",
@@ -622,7 +623,7 @@
         },
         {
           "type": "text",
-          "text": "The T and the J are drawn so that together they frame a space shaped like a tablet."
+          "text": "The trick is in the letters. I drew the T and the J so that together they make a shape like a tablet."
         },
         {
           "type": "image",
@@ -635,7 +636,7 @@
         },
         {
           "type": "text",
-          "text": "A plane goes inside that screen. In one mark it says travel, and that it's an app."
+          "text": "Then I put a plane inside that screen. That way one small mark tells you it's about travel and that it's an app."
         },
         {
           "type": "image",
@@ -646,6 +647,47 @@
     },
     {
       "id": "pmy2wisfuzpfp",
+      "story": [
+        {
+          "type": "heading",
+          "text": "Meet Jaws"
+        },
+        {
+          "type": "text",
+          "text": "OC Racing wanted two cars inspired by Rexy, AO Racing's T-Rex Porsche from IMSA. They wanted the first one to be called Jaws, and it went on the Lamborghini Huracán GT3. So I gave it a shark mouth, with rows of white teeth and a red lip wrapped around the front intakes, and the whole nose turns into a face."
+        },
+        {
+          "type": "image",
+          "src": "assets/work/pmy2wisfuzpfp-c8519e9c.jpg",
+          "caption": "The bite, up close"
+        },
+        {
+          "type": "heading",
+          "text": "Teal and white"
+        },
+        {
+          "type": "text",
+          "text": "Most of the body is teal, and I cut big white shapes into the sides and across the tail. It breaks up the side of the car and also gives the smaller logos a clean place to sit."
+        },
+        {
+          "type": "image",
+          "src": "assets/work/pmy2wisfuzpfp-7857d241.jpg",
+          "caption": "Flank and tail, with \"Simracing is for everyone\" on the rear"
+        },
+        {
+          "type": "heading",
+          "text": "From above"
+        },
+        {
+          "type": "text",
+          "text": "From the top, both sides mirror each other. I ran stripes from the headlights back over the roof, and made the vents near the rear red to match the mouth."
+        },
+        {
+          "type": "image",
+          "src": "assets/work/pmy2wisfuzpfp-635c280e.jpg",
+          "caption": "Top view"
+        }
+      ],
       "category": "liveries",
       "title": "OC Racing Project Endurance GT3",
       "status": "",
@@ -668,6 +710,38 @@
     },
     {
       "id": "pmy2wkr6zyjor",
+      "story": [
+        {
+          "type": "heading",
+          "text": "The alligator"
+        },
+        {
+          "type": "text",
+          "text": "This is the second car of OC Racing's Rexy-inspired pair. After Jaws, I turned the BMW Hypercar into an alligator. It has two shades of green on top, a faint scale pattern over them and a pale belly along the bottom."
+        },
+        {
+          "type": "image",
+          "src": "assets/work/pmy2wkr6zyjor-a89619a8.jpg",
+          "caption": "Front three-quarter"
+        },
+        {
+          "type": "heading",
+          "text": "A croc's belly, comic style"
+        },
+        {
+          "type": "text",
+          "text": "Those long curved shapes along the sidepods are my comic version of the pattern on a croc's belly. You see it best from the side, because it gets the whole length of the car."
+        },
+        {
+          "type": "image",
+          "src": "assets/work/pmy2wkr6zyjor-678f713b.jpg",
+          "caption": "Side profile"
+        },
+        {
+          "type": "text",
+          "text": "I kept the sponsor logos in plain white, so you can still read them on top of all that artwork."
+        }
+      ],
       "category": "liveries",
       "title": "OC Racing Project Endurance HyperCar",
       "status": "",
@@ -688,6 +762,48 @@
     },
     {
       "id": "pmy3fn9jp2up8",
+      "story": [
+        {
+          "type": "heading",
+          "text": "Calm and dark"
+        },
+        {
+          "type": "text",
+          "text": "This one is OC Racing's P2 prototype, running as number 34. For the mood, I went with a deep teal that fades into black."
+        },
+        {
+          "type": "image",
+          "src": "assets/work/pmy3fn9jp2up8-7f87740f.jpg",
+          "caption": "At speed"
+        },
+        {
+          "type": "heading",
+          "text": "The name as the graphic"
+        },
+        {
+          "type": "text",
+          "text": "Instead of drawing something on it, I let the team name do the work. OC RACING is stacked in big white letters on the sides, so you can still read it in a side-on shot."
+        },
+        {
+          "type": "image",
+          "src": "assets/work/pmy3fn9jp2up8-6d3576b6.jpg",
+          "caption": "Side view at sunset"
+        },
+        {
+          "type": "heading",
+          "text": "Front to back"
+        },
+        {
+          "type": "text",
+          "text": "Then LOPEN, the League of Perpetual Novices, runs down the nose and onto the engine fin, so the top and the side feel connected."
+        },
+        {
+          "type": "pair",
+          "src": "assets/work/pmy3fn9jp2up8-6059ebd1.jpg",
+          "src2": "assets/work/pmy3fn9jp2up8-91a57e9a.jpg",
+          "caption": "Top and front"
+        }
+      ],
       "category": "liveries",
       "title": "OC Racing OTL S3",
       "status": "",
@@ -710,6 +826,48 @@
     },
     {
       "id": "pmy3fnb5hxlwf",
+      "story": [
+        {
+          "type": "heading",
+          "text": "Black and gold for the mountain"
+        },
+        {
+          "type": "text",
+          "text": "This was a Bathurst special for Lifeless Racing, on the number 12 Mercedes-AMG GT3. I started with a black base, broke it up with angular grey facets, and added gold on the splitter, the roofline and across the bonnet."
+        },
+        {
+          "type": "image",
+          "src": "assets/work/pmy3fnb5hxlwf-42e1b63e.jpg",
+          "caption": "On track at Bathurst"
+        },
+        {
+          "type": "heading",
+          "text": "The details"
+        },
+        {
+          "type": "text",
+          "text": "On the tail there's a gold stripe with a Greek key pattern, next to a thin white one. It's a small thing, but it's nice to find when you look closer."
+        },
+        {
+          "type": "image",
+          "src": "assets/work/pmy3fnb5hxlwf-9fea0cd5.jpg",
+          "caption": "The key stripe at the rear"
+        },
+        {
+          "type": "heading",
+          "text": "Day and night"
+        },
+        {
+          "type": "text",
+          "text": "Since endurance races go into the night, the car had to work in the dark too. Under the lights the facets fade back, but the gold edges and the blue lights keep the shape of the car visible."
+        },
+        {
+          "type": "pair",
+          "src": "assets/work/pmy3fnb5hxlwf-46183d61.jpg",
+          "src2": "assets/work/pmy3fnb5hxlwf-301055dd.jpg",
+          "caption": "In the garage and after dark"
+        }
+      ],
       "category": "liveries",
       "title": "Lifeless Racing Bathurst Special",
       "status": "",

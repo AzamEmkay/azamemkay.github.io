@@ -409,13 +409,28 @@
       body.appendChild(lk);
     }
 
-    // whole card opens a detail lightbox
-    const open = () => openLightbox(p);
+    // click goes to the story (or the preview when there isn't one);
+    // resting the mouse on a card opens the preview
+    const hasStory = storyBlocks(p).length > 0;
+    const open = () => {
+      stopHover();
+      if (!hasStory) return openLightbox(p);
+      const a = storyButton(p);       // a real link click, so the page wipe plays
+      a.hidden = true;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    };
     card.tabIndex = 0;
-    card.setAttribute("role", "button");
+    card.setAttribute("role", hasStory ? "link" : "button");
     card.style.cursor = "pointer";
-    card.addEventListener("click", open);
+    hoverPreview(card, p);
+    card.addEventListener("click", (e) => {
+      if (hasStory && (e.ctrlKey || e.metaKey)) return window.open(storyHref(p), "_blank");
+      open();
+    });
     card.addEventListener("keydown", (e) => {
+      if (e.target !== card) return;  // let the link buttons inside work
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
     });
 
@@ -423,14 +438,76 @@
     return card;
   }
 
+  /* ---------- hover preview ---------- */
+  const HOVER_DELAY = 300;
+  let hoverTimer = null;
+  let hoverShown = null;   // don't reopen until the mouse has left this card
+  let restAt = { x: 0, y: 0 };
+  function stopHover() { clearTimeout(hoverTimer); hoverTimer = null; }
+  function hoverPreview(card, p) {
+    const arm = (e) => {
+      stopHover();
+      if (e.pointerType !== "mouse" || hoverShown === card || lbEl) return;
+      // resting on a link button shouldn't pop the preview over it
+      if (e.target.closest("a")) return;
+      restAt = { x: e.clientX, y: e.clientY };
+      hoverTimer = setTimeout(() => {
+        if (!card.isConnected) return;
+        hoverShown = card;
+        cameFrom = card;
+        openLightbox(p, true);
+      }, HOVER_DELAY);
+    };
+    card.addEventListener("pointerleave", stopHover);
+    // only real movement starts the wait (not a preview closing under the mouse),
+    // and the wait only counts while the mouse is resting
+    card.addEventListener("pointermove", (e) => {
+      if (!hoverTimer || e.target.closest("a")
+          || Math.hypot(e.clientX - restAt.x, e.clientY - restAt.y) > 6) arm(e);
+    });
+  }
+  document.addEventListener("pointerover", (e) => {
+    if (hoverShown && !lbEl && !hoverShown.contains(e.target)) hoverShown = null;
+  });
+  window.addEventListener("pagehide", stopHover);
+
   /* ---------- lightbox (with gallery carousel) ---------- */
   let lbEl = null;
   let lbKeyHandler = null;
+  let lbCleanup = null;
+  let cameFrom = null;   // the card (or button) the preview was opened from
+  document.addEventListener("click", (e) => {
+    stopHover();   // a click beats a preview that is still waiting
+    cameFrom = e.target.closest(".work-card, .show-card") || e.target;
+  }, true);
   function closeLightbox() {
     if (lbKeyHandler) { document.removeEventListener("keydown", lbKeyHandler); lbKeyHandler = null; }
-    if (lbEl) { lbEl.remove(); lbEl = null; document.body.style.overflow = ""; }
+    if (lbEl) {
+      const gone = lbEl;
+      gone.classList.add("lightbox--out");   // fade away, then drop it
+      setTimeout(() => gone.remove(), 200);
+      lbEl = null;
+      document.body.style.overflow = "";
+    }
+    if (lbCleanup) { lbCleanup(); lbCleanup = null; }
   }
-  function openLightbox(p) {
+
+  /* A hover preview is only a peek: it lets clicks through to the card
+     and goes away as soon as the mouse moves or the page scrolls. */
+  function peekUntilMoved() {
+    const from = { x: restAt.x, y: restAt.y };
+    const moved = (e) => {
+      if (Math.hypot(e.clientX - from.x, e.clientY - from.y) > 10) closeLightbox();
+    };
+    document.addEventListener("pointermove", moved);
+    window.addEventListener("scroll", closeLightbox);
+    return () => {
+      document.removeEventListener("pointermove", moved);
+      window.removeEventListener("scroll", closeLightbox);
+    };
+  }
+
+  function openLightbox(p, peek) {
     closeLightbox();
     const slides = slidesFor(p);
     if (!slides.length) slides.push("");
@@ -540,9 +617,15 @@
     document.addEventListener("keydown", lbKeyHandler);
 
     document.body.appendChild(overlay);
-    document.body.style.overflow = "hidden";
     lbEl = overlay;
     showSlide(0);
+    if (peek) {
+      overlay.classList.add("lightbox--peek");
+      lbCleanup = peekUntilMoved();
+    } else {
+      document.body.style.overflow = "hidden";
+      hoverShown = cameFrom;   // closing it shouldn't bring a peek straight back
+    }
   }
 
   /* ---------- page renderers ---------- */
