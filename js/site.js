@@ -6,6 +6,12 @@
 (function () {
   "use strict";
 
+  // keep ".html" (and "index") out of the address bar
+  const clean = location.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
+  if (clean !== location.pathname && location.protocol !== "file:") {
+    history.replaceState(history.state, "", clean + location.search + location.hash);
+  }
+
   const DATA_URL = "data/projects.json";
 
   /* ---------- tiny helpers ---------- */
@@ -256,7 +262,7 @@
 
   function storyHref(p) {
     const preview = /[?&]preview=1\b/.test(location.search) ? "&preview=1" : "";
-    return "project.html?id=" + encodeURIComponent(p.id) + preview;
+    return "project?id=" + encodeURIComponent(p.id) + preview;
   }
 
   function storyButton(p) {
@@ -548,7 +554,7 @@
     // new "layout" field wins; fall back to the old "page" field for older data
     return c.layout || (c.page === "games" ? "showcase" : "grid");
   }
-  function catHref(c) { return "category.html?cat=" + encodeURIComponent(c.id); }
+  function catHref(c) { return "category?cat=" + encodeURIComponent(c.id); }
 
   function byCategory(data, catId) {
     return (data.projects || []).filter((p) => p.category === catId);
@@ -632,7 +638,7 @@
     // contact email
     document.querySelectorAll("[data-email]").forEach((a) => {
       if (packagesVisible(data)) {
-        a.href = "packages.html#quote";
+        a.href = "packages#quote";
       } else if (hasText(s.email)) {
         a.href = gmailLink(s.email);
         a.target = "_blank";
@@ -819,19 +825,19 @@
     const curCat = open ? open.category : getParam("cat");
     if (links) {
       const parts = [];
-      parts.push('<li><a href="index.html"' + (page === "home" ? ' class="active"' : "") + ">home</a></li>");
+      parts.push('<li><a href="./"' + (page === "home" ? ' class="active"' : "") + ">home</a></li>");
       (data.categories || []).forEach((c) => {
         const active = (page === "category" || page === "project") && curCat === c.id ? ' class="active"' : "";
         parts.push('<li><a href="' + catHref(c) + '"' + active + ">" + esc((c.label || "").toLowerCase()) + "</a></li>");
       });
       if (packagesVisible(data)) {
-        parts.push('<li><a href="packages.html"' + (page === "packages" ? ' class="active"' : "") + ">packages</a></li>");
+        parts.push('<li><a href="packages"' + (page === "packages" ? ' class="active"' : "") + ">packages</a></li>");
       }
-      const aboutHref = page === "home" ? "#about" : "index.html#about";
+      const aboutHref = page === "home" ? "#about" : "./#about";
       parts.push('<li><a href="' + aboutHref + '">about</a></li>');
       const email = (data.site && data.site.email) || "";
       let contact = "";
-      if (packagesVisible(data)) contact = ' href="packages.html#quote"';
+      if (packagesVisible(data)) contact = ' href="packages#quote"';
       else if (hasText(email)) contact = ' href="' + esc(gmailLink(email)) + '" target="_blank" rel="noopener"';
       parts.push('<li class="nav-cta"><a class="btn btn--dark"' + contact + ">email me <span class=\"arrow\">\u2197</span></a></li>");
       links.innerHTML = parts.join("");

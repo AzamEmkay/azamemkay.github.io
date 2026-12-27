@@ -29,6 +29,14 @@ MAX_BYTES = 30 * 1024 * 1024
 
 
 class Handler(SimpleHTTPRequestHandler):
+    def translate_path(self, path):
+        # Like GitHub Pages: /packages serves packages.html.
+        found = Path(super().translate_path(path))
+        page = found.with_name(found.name + ".html")
+        if not found.exists() and page.is_file() and not path.split("?")[0].endswith("/"):
+            return str(page)
+        return super().translate_path(path)
+
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")
         super().end_headers()

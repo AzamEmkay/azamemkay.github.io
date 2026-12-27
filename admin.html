@@ -127,7 +127,7 @@
       <div class="brand"><img src="assets/logo.png" alt="" /> indieZAM admin</div>
       <span class="save-state" id="save-state">&nbsp;</span>
       <div class="spacer"></div>
-      <a class="btn btn--ghost" href="index.html" target="_blank">view site <span class="arrow">&#8599;</span></a>
+      <a class="btn btn--ghost" href="./" target="_blank">view site <span class="arrow">&#8599;</span></a>
       <button class="btn btn--ghost" id="btn-preview">live preview <span class="arrow">&#8599;</span></button>
       <button class="btn" id="btn-finish">finish &amp; close</button>
       <button class="btn" id="btn-export">export projects.json <span class="arrow">&#8595;</span></button>
@@ -177,7 +177,7 @@
     <div class="panel" id="panel-categories">
       <div class="card-box" style="max-width:820px">
         <h3>categories</h3>
-        <p class="empty-note" style="margin-bottom:12px">Every category automatically gets its own page at <code>category.html?cat=&lt;id&gt;</code> and appears in the site nav — no new files needed. Categories with no projects show an “under construction” block automatically.</p>
+        <p class="empty-note" style="margin-bottom:12px">Every category automatically gets its own page at <code>category?cat=&lt;id&gt;</code> and appears in the site nav — no new files needed. Categories with no projects show an “under construction” block automatically.</p>
         <div id="cat-form"></div>
         <div class="actions" style="margin-top:12px">
           <button class="btn btn--ghost" id="btn-add-cat">+ add category</button>
@@ -225,6 +225,10 @@
   const DATA_URL = "data/projects.json";
   const IMG_MAX = 1600;        // px — longest edge after auto-resize
   const IMG_QUALITY = 0.85;    // jpeg quality for resized images
+
+  if (/\.html$/.test(location.pathname) && location.protocol !== "file:") {
+    history.replaceState(null, "", location.pathname.replace(/\.html$/, "") + location.search + location.hash);
+  }
 
   /* ---------- gate ---------- */
   const gate = document.getElementById("gate");
@@ -557,7 +561,7 @@
     }));
     document.getElementById("f-storyview").addEventListener("click", () => {
       save();
-      window.open("project.html?id=" + encodeURIComponent(p.id) + "&preview=1", "_blank");
+      window.open("project?id=" + encodeURIComponent(p.id) + "&preview=1", "_blank");
     });
 
     updateImgPrev();
@@ -1000,7 +1004,7 @@
       try { await navigator.clipboard.writeText(JSON.stringify(DB, null, 2)); toast("JSON copied to clipboard"); }
       catch (e) { toast("Copy failed — select the text box manually."); }
     };
-    document.getElementById("btn-preview").onclick = () => { save(); window.open("index.html?preview=1", "_blank"); };
+    document.getElementById("btn-preview").onclick = () => { save(); window.open("./?preview=1", "_blank"); };
     wireSaving();
     document.getElementById("btn-reload").onclick = async () => {
       if (!confirm("Discard your local draft and reload the live projects.json?")) return;
